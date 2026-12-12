@@ -70,6 +70,10 @@ bounded four-project subset with one action type (run one test class).
   `d4j test` cannot run a test class and that the framework does not fork a JVM per class, so the
   experiment unit was redesigned. The pilot did not run: this machine has no container runtime, no
   WSL and no administrator session.
+- Isolation options assessed in
+  [research/PHASE_2_2_ISOLATION_ASSESSMENT.md](research/PHASE_2_2_ISOLATION_ASSESSMENT.md): WSL2
+  with Docker Engine inside it is the recommendation. Installation needs one administrator command
+  and one reboot, and awaits explicit approval.
 
 **Gate:** not met. The blocker is environmental, not scientific: WSL2 plus a container runtime must
 be installed with administrator rights. After that the gate is a container pre-flight on one
