@@ -30,9 +30,18 @@ class RandomPolicy(Policy):
 class ScriptedPolicy(Policy):
     """Follow the declared experiment order, as a runbook or checklist would.
 
-    Non-adaptive: the order does not depend on what has been observed. The
-    generator does not arrange the order adversarially, so this baseline is
-    neither helped nor sabotaged by construction.
+    Non-adaptive: the order does not depend on what has been observed.
+
+    Construction is not neutral. The generator does not arrange the order
+    adversarially, but it does make early experiments more informative: it
+    widens outcome capacity starting at experiment 0, and low-order hypothesis
+    bits separate hypotheses first. A policy that starts at experiment 0
+    therefore gains an advantage that is not due to selection quality. The
+    Phase 1.1 follow-up measured this: on the held-out split at the medium
+    budget the declared order beat a random permutation of itself by +0.213
+    BCCT (95% CI [+0.049, +0.438]). See research/PHASE_1_1_RESULTS.md. This
+    baseline is kept as it was, because the Phase 1 result is pre-registered;
+    ``ScriptedShuffledPolicy`` is the fairer comparison.
     """
 
     name = "scripted"

@@ -57,6 +57,18 @@ held-out split the declared order beat a random permutation of itself by +0.213 
 (+0.230, [+0.050, +0.484]). See [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md).
 This does not revise the Phase 1 confirmatory result.
 
+## Phase 2a — Real-world benchmark feasibility (complete, 2026-12-12; survey only)
+
+A survey of public benchmarks of real software failures, and a proposed experiment. No real bug has
+been executed. Defects4J (`v3.0.1`, 854 active bugs) is the recommended first benchmark, on a
+bounded four-project subset with one action type (run one test class).
+
+- Survey: [research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md)
+- Proposed protocol, not run: [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md)
+
+**Gate:** met for a feasibility answer, not for any claim about real debugging. The next gate is a
+container pre-flight on one development bug, then a development run.
+
 ## Phase 2 — Experiment substrate
 
 Partly delivered ahead of schedule by the Phase 1b prototype: the run records are append-only

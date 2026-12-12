@@ -28,10 +28,16 @@ What does **not** exist: a general discovery engine, a language model, any execu
 and any evidence about real software debugging. The environment is synthetic and the results are
 about the synthetic environment only.
 
+Phase 2 is a **feasibility study only**: a survey of public real-world failure benchmarks and a
+proposed protocol on Defects4J. No real bug has been run and no real-world result exists yet.
+
 Results: [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md).
 Design, fixed before the held-out run: [research/PHASE_1_BENCHMARK_SPEC.md](research/PHASE_1_BENCHMARK_SPEC.md).
 Order-bias follow-up (exploratory): [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md),
 design in [research/PHASE_1_1_ORDER_BIAS_SPEC.md](research/PHASE_1_1_ORDER_BIAS_SPEC.md).
+Real-world benchmark survey (no experiment run):
+[research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md),
+proposed protocol in [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md).
 
 ## Quick start
 
@@ -121,6 +127,8 @@ dependencies are introduced.
 - [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md) — measured results and verdict
 - [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md) — order-bias follow-up (exploratory)
 - [research/PHASE_1_1_ORDER_BIAS_SPEC.md](research/PHASE_1_1_ORDER_BIAS_SPEC.md) — follow-up design, fixed before the run
+- [research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md) — survey of real-world failure benchmarks (no run)
+- [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md) — proposed real-world protocol, not run
 - [research/RESEARCH_FINDINGS.md](research/RESEARCH_FINDINGS.md) — Phase 0 synthesis of prior art
 - [research/prior_art/REFERENCES.md](research/prior_art/REFERENCES.md) — 95 verified references
 - [research/prior_art/RESEARCH_GAPS.md](research/prior_art/RESEARCH_GAPS.md) — eight scored gaps
