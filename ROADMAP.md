@@ -121,6 +121,12 @@ Code: `src/chaosmind/realworld/`; tests: 161 pass.
 
 **Gate:** met for the instrument. Evaluation remains on hold.
 
+## Phase 2.9 — Diagnostic evidence layer v2 minimal prototype (complete, 2026-12-12)
+
+Development-only. Implemented src/chaosmind/evidence_v2/ with static, dynamic,
+and SBFL collectors, fusion, uncertainty/abstention, audit trail. 10 adversarial
+tests pass. Decision: A (ready for bounded integration study).
+
 ## Phase 2.6 — Diagnostic model reliability and robustness (complete, 2026-12-12)
 
 Development-only. Failure analysis, uncertainty-aware model with abstention,

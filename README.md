@@ -50,6 +50,8 @@ Phase 2.5 added diagnostic model validation, a runtime study, a frozen config an
 evaluation-readiness audit (decision: B — another development phase needed).
 Phase 2.6 added failure analysis, an uncertainty-aware model with abstention,
 mapping validation and a robustness suite (decision: B — more development needed).
+Phase 2.9 implemented the minimal diagnostic evidence layer v2 prototype under
+src/chaosmind/evidence_v2/ (10 adversarial tests pass).
 
 ## Quick start
 
