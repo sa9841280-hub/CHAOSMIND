@@ -121,6 +121,18 @@ Code: `src/chaosmind/realworld/`; tests: 161 pass.
 
 **Gate:** met for the instrument. Evaluation remains on hold.
 
+## Phase 2.5 — Diagnostic model validation and evaluation readiness (complete, 2026-12-12)
+
+Development-only. Method-level reference map (coverage 0.986 / 0.885 / 0.961, but
+coarse), adversarial validation (missing references and incomplete maps break the
+selector), overhead investigation (retained at ~88-92%, isolation preserved),
+frozen config (hash 0f848524...). Readiness audit decision: **B — another
+development phase needed** (cost model based on 11 of 399 classes; method map
+over-counts). Records: PHASE_2_5_DIAGNOSTIC_MODEL_VALIDATION.md,
+PHASE_2_5_RUNTIME_STUDY.md, PHASE_2_5_EVALUATION_READINESS.md.
+
+**Gate:** met for the audit. Evaluation remains on hold.
+
 ## Phase 2 — Experiment substrate
 
 Partly delivered ahead of schedule by the Phase 1b prototype: the run records are append-only

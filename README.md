@@ -46,6 +46,8 @@ and the verified environment in
 Phase 2.4 added a credential audit ([research/PHASE_2_4_SECURITY_AUDIT.md](research/PHASE_2_4_SECURITY_AUDIT.md)),
 a static test-to-source reference map ([research/PHASE_2_4_REFERENCE_MAP_REPORT.md](research/PHASE_2_4_REFERENCE_MAP_REPORT.md))
 and a development-only selector harness ([research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md](research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md)).
+Phase 2.5 added diagnostic model validation, a runtime study, a frozen config and an
+evaluation-readiness audit (decision: B — another development phase needed).
 
 ## Quick start
 

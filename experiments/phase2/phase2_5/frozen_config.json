@@ -1,0 +1,83 @@
+{
+  "version": "phase2.5-dev-1",
+  "date": "2026-12-12",
+  "primary_likelihood": {
+    "type": "reference-map derived",
+    "epsilon": 0.05,
+    "p_fail_if_candidate": 0.95,
+    "p_fail_if_not_candidate": 0.05,
+    "origin": "predeclared assumption; not learned from patches"
+  },
+  "prior": {
+    "type": "uniform",
+    "origin": "protocol specification (Phase 2 experiment protocol)"
+  },
+  "selector_parameters": {
+    "budget_fraction": 0.35,
+    "cost_floor": 1e-06,
+    "tie_break": "lower cost then input order",
+    "origin": "development calibration (Phase 2.4); budget fraction from Phase 1 DEFAULT_BUDGET_LEVELS medium"
+  },
+  "cost_estimates": {
+    "source": "container pilot measurements (Phase 2.3 + Phase 2.4)",
+    "lang_class_seconds_median": 0.5,
+    "time_class_seconds_median": 1.15,
+    "unmeasured_policy": "median of measured classes for that bug",
+    "origin": "measured in isolated container; not inferred from 3 classes only"
+  },
+  "test_eligibility": {
+    "included_patterns": [
+      "*Test.java",
+      "Test*.java"
+    ],
+    "excluded": [
+      "*TestSuite.java",
+      "TestAll*.java",
+      "testbed/*"
+    ],
+    "invalid_rule": "class executes zero methods -> recorded invalid, excluded from selection",
+    "origin": "Phase 2.3 entrypoint test_classes() function"
+  },
+  "seed_procedure": {
+    "method": "SHA-256 of pipe-joined parts, mod 2^31",
+    "function": "chaosmind.reproducibility.seeding.derive_seed",
+    "origin": "Phase 1 (pre-registered)"
+  },
+  "budget_definitions": {
+    "budget": "fraction * total cost of running every eligible test once",
+    "levels": {
+      "low": 0.15,
+      "medium": 0.35,
+      "high": 0.65
+    },
+    "origin": "Phase 1 DEFAULT_BUDGET_LEVELS"
+  },
+  "stopping_rules": {
+    "stop_when": "budget exhausted or no affordable test remains",
+    "delta_threshold": 0.8,
+    "origin": "Phase 1 DEFAULT_DELTA"
+  },
+  "evaluation_metrics": {
+    "primary": "posterior mass on true hypothesis",
+    "secondary": [
+      "top1 accuracy",
+      "number of tests run",
+      "cost used",
+      "selection overhead"
+    ],
+    "origin": "Phase 1 metrics module"
+  },
+  "development_derived": [
+    "cost_estimates",
+    "selector_parameters.budget_fraction"
+  ],
+  "predeclared": [
+    "prior",
+    "seed_procedure",
+    "budget_definitions",
+    "stopping_rules",
+    "evaluation_metrics",
+    "primary_likelihood.epsilon"
+  ],
+  "config_hash": "0f848524088f0e3af39c44e76d9c800a9bd983c4439a8f439a276ef5040629c0"
+}

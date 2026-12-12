@@ -1,0 +1,42 @@
+[
+  {
+    "mode": "missing",
+    "n_tests": 130,
+    "n_hypotheses": 76,
+    "truth_mass": 0.07805386459620779,
+    "top1": false,
+    "n_selected": 45
+  },
+  {
+    "mode": "wrong",
+    "n_tests": 130,
+    "n_hypotheses": 76,
+    "truth_mass": 0.6536636966107994,
+    "top1": true,
+    "n_selected": 45
+  },
+  {
+    "mode": "ambiguous",
+    "n_tests": 130,
+    "n_hypotheses": 76,
+    "truth_mass": 0.7978478054650414,
+    "top1": true,
+    "n_selected": 45
+  },
+  {
+    "mode": "misleading_name",
+    "n_tests": 130,
+    "n_hypotheses": 76,
+    "truth_mass": 0.6548463078258687,
+    "top1": true,
+    "n_selected": 45
+  },
+  {
+    "mode": "incomplete",
+    "n_tests": 74,
+    "n_hypotheses": 76,
+    "truth_mass": 0.03235298644670512,
+    "top1": false,
+    "n_selected": 25
+  }
+]
