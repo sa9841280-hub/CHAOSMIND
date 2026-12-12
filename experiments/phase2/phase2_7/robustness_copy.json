@@ -1,0 +1,74 @@
+[
+  {
+    "mode": "missing",
+    "base_truth_mass": 0.07805386459620779,
+    "base_top1": false,
+    "base_n_tests": 45,
+    "proposed_truth_mass": 0.07805386459620779,
+    "proposed_top1": null,
+    "proposed_n_tests": 45,
+    "proposed_abstain": true,
+    "proposed_confidence": 0.07805386459620779,
+    "ref_completeness": 0.7692307692307693
+  },
+  {
+    "mode": "wrong",
+    "base_truth_mass": 0.4041121498381047,
+    "base_top1": false,
+    "base_n_tests": 45,
+    "proposed_truth_mass": 0.4041121498381047,
+    "proposed_top1": false,
+    "proposed_n_tests": 45,
+    "proposed_abstain": false,
+    "proposed_confidence": 0.4041121498381047,
+    "ref_completeness": 1.0
+  },
+  {
+    "mode": "ambiguous",
+    "base_truth_mass": 0.9947843662506651,
+    "base_top1": true,
+    "base_n_tests": 45,
+    "proposed_truth_mass": 0.9947843662506651,
+    "proposed_top1": true,
+    "proposed_n_tests": 45,
+    "proposed_abstain": false,
+    "proposed_confidence": 0.9947843662506651,
+    "ref_completeness": 1.0
+  },
+  {
+    "mode": "misleading_name",
+    "base_truth_mass": 0.9278678444138214,
+    "base_top1": true,
+    "base_n_tests": 45,
+    "proposed_truth_mass": 0.9278678444138214,
+    "proposed_top1": true,
+    "proposed_n_tests": 45,
+    "proposed_abstain": false,
+    "proposed_confidence": 0.9278678444138214,
+    "ref_completeness": 1.0
+  },
+  {
+    "mode": "incomplete",
+    "base_truth_mass": 0.295835811476489,
+    "base_top1": true,
+    "base_n_tests": 18,
+    "proposed_truth_mass": 0.295835811476489,
+    "proposed_top1": null,
+    "proposed_n_tests": 18,
+    "proposed_abstain": true,
+    "proposed_confidence": 0.295835811476489,
+    "ref_completeness": 1.0
+  },
+  {
+    "mode": "none",
+    "base_truth_mass": 0.6548525425522299,
+    "base_top1": true,
+    "base_n_tests": 45,
+    "proposed_truth_mass": 0.6548525425522299,
+    "proposed_top1": true,
+    "proposed_n_tests": 45,
+    "proposed_abstain": false,
+    "proposed_confidence": 0.6548525425522299,
+    "ref_completeness": 1.0
+  }
+]

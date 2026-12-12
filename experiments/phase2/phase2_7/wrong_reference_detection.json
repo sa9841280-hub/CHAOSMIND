@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "none",
+    "ref_completeness": 1.0,
+    "confidence": 0.6548525425522299,
+    "flagged": false
+  },
+  {
+    "mode": "missing",
+    "ref_completeness": 0.7692307692307693,
+    "confidence": 0.07805386459620779,
+    "flagged": true
+  },
+  {
+    "mode": "wrong",
+    "ref_completeness": 1.0,
+    "confidence": 0.4041121498381047,
+    "flagged": false
+  },
+  {
+    "mode": "ambiguous",
+    "ref_completeness": 1.0,
+    "confidence": 0.9947843662506651,
+    "flagged": false
+  },
+  {
+    "mode": "misleading_name",
+    "ref_completeness": 1.0,
+    "confidence": 0.9278678444138214,
+    "flagged": false
+  },
+  {
+    "mode": "incomplete",
+    "ref_completeness": 1.0,
+    "confidence": 0.295835811476489,
+    "flagged": true
+  }
+]

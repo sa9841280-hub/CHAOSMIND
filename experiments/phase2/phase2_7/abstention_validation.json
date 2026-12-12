@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "mode": "none",
+      "base_top1": true,
+      "abstain": false,
+      "confidence": 0.6548525425522299
+    },
+    {
+      "mode": "missing",
+      "base_top1": false,
+      "abstain": true,
+      "confidence": 0.07805386459620779
+    },
+    {
+      "mode": "wrong",
+      "base_top1": false,
+      "abstain": false,
+      "confidence": 0.4041121498381047
+    },
+    {
+      "mode": "ambiguous",
+      "base_top1": true,
+      "abstain": false,
+      "confidence": 0.9947843662506651
+    },
+    {
+      "mode": "misleading_name",
+      "base_top1": true,
+      "abstain": false,
+      "confidence": 0.9278678444138214
+    },
+    {
+      "mode": "incomplete",
+      "base_top1": true,
+      "abstain": true,
+      "confidence": 0.295835811476489
+    }
+  ],
+  "summary": {
+    "correct_abstain": 1,
+    "unnecessary_abstain": 1,
+    "incorrect_confident": 1,
+    "correct_confident": 3
+  }
+}
