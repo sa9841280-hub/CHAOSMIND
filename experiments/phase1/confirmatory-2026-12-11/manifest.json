@@ -1,0 +1,48 @@
+{
+  "duration_seconds": 13.964,
+  "environment": {
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "files": [
+    "runs.csv",
+    "summary.json",
+    "manifest.json"
+  ],
+  "n_errors": 0,
+  "n_runs": 30240,
+  "rerun_command": "python -m chaosmind run --splits dev,eval --budgets low,medium,high --replicates 30 --policies random,scripted,greedy_fix,eig_cost_blind,eig_cost_aware,falsification,eig_decision_cost_aware",
+  "run_id": "confirmatory-2026-12-11",
+  "spec": {
+    "budget_levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "budget_scales": {
+      "high": 0.65,
+      "low": 0.15,
+      "medium": 0.35
+    },
+    "delta": 0.8,
+    "master_seed": 20260101,
+    "max_steps": 40,
+    "policies": [
+      "random",
+      "scripted",
+      "greedy_fix",
+      "eig_cost_blind",
+      "eig_cost_aware",
+      "falsification",
+      "eig_decision_cost_aware"
+    ],
+    "replicates": 30,
+    "splits": [
+      "dev",
+      "eval"
+    ]
+  },
+  "started_utc": "2026-12-12T05:12:40Z"
+}

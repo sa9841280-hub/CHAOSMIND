@@ -3,12 +3,20 @@
 Phases are ordered by dependency, not by date. No phase has a promised completion date. A phase
 starts only when the previous gate is met.
 
-## Phase 0 — Foundation (current)
+## Phase 0 — Foundation (complete)
 
 Repository structure, charter, architecture proposal, security and contribution rules.
 
 **Gate:** documents reviewed for internal consistency; no unsupported claims; local clone
 builds nothing yet and says so.
+
+## Phase 0.5 — Prior art (complete, 2026-12-11)
+
+Eight prior-art documents in `research/`, 95 machine-verified references, eight scored gaps, a
+critical review of H1 that produced H1′.
+
+**Gate:** met. Every citation was checked against the arXiv API or Crossref; two identifiers were
+rejected as pointing to the wrong paper.
 
 ## Phase 1 — Prior art and problem framing
 
@@ -20,7 +28,30 @@ builds nothing yet and says so.
 **Gate:** a written review that says what is already known, plus a problem definition with
 pre-defined success criteria.
 
+## Phase 1b — First research prototype (complete, 2026-12-11)
+
+A working, tested benchmark rather than a platform:
+
+- Synthetic software-diagnosis environment: finite explanations, executable experiments, measured
+  costs, configurable noise, seeds. 48 tasks (24 dev, 24 held-out) over 12 families.
+- Six pre-registered selection policies plus one exploratory policy.
+- Exact expected information gain, a validated sampling estimator, and a decision-targeted variant.
+- Episode runner with an enforced budget, full traces and recorded selection overhead.
+- Metrics with bootstrap confidence intervals, paired by task.
+- CLI, four documentation pages, a pre-registered specification and a results document.
+- 141 automated tests, standard library only, no network, no GPU.
+
+**Result:** H1′ is **partially supported**. The cost-aware selector beats random
+(+0.235 BCCT, 95% CI [+0.054, +0.482]) and greedy-fix at the medium budget on the held-out split,
+and shows no advantage at the lowest budget as declared. It does **not** beat a fixed experiment
+order. See [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md).
+
+**Gate:** met for a first controlled test. Not met for any claim about real software.
+
 ## Phase 2 — Experiment substrate
+
+Partly delivered ahead of schedule by the Phase 1b prototype: the run records are append-only
+per run id, carry seeds and an environment fingerprint, and the analysis cannot rewrite them.
 
 - Evidence store: append-only run records with seeds, environment and artifacts.
 - Sandboxed executor with explicit permissions and budgets.
@@ -58,8 +89,9 @@ is measured.
 ## Known gaps to close early
 
 - No license chosen yet. Needed before outside contributions can be accepted.
-- No CI workflow yet. Add when the first executable code and tests exist.
-- No packaging (no `pyproject.toml`) yet. Add in Phase 2.
+- No CI workflow yet. Code and tests now exist, so the workflow can be added; it has not been.
+- Packaging exists as a minimal `pyproject.toml`. It has not been published to any index and is
+  not needed for local use (`PYTHONPATH=src` is enough).
 - No contribution process tested with a real outside contributor.
 
 ## Explicitly out of scope for now

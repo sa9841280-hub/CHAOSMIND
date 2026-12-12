@@ -5,9 +5,36 @@ discovering, experimenting with and validating engineering solutions.
 
 ## Status
 
-**Design phase.** This repository currently contains planning documents only. There is no
-working engine, and the project makes no scientific claims yet. See
-[ORIGINALITY_REVIEW.md](ORIGINALITY_REVIEW.md) for the rules on claims.
+**Research prototype.** A working, tested benchmark exists in `src/chaosmind/`. It studies one
+narrow question on synthetic tasks:
+
+> When does information-guided experiment selection outperform logical falsification and
+> simpler selection strategies under heterogeneous experiment costs, outcome noise and
+> different budgets?
+
+What exists: a deterministic task generator (48 tasks), six pre-registered selection policies plus
+one exploratory policy, an episode runner with an enforced budget, metrics with bootstrap
+confidence intervals, a command-line interface, and 141 automated tests.
+
+What does **not** exist: a general discovery engine, a language model, any execution of real code,
+and any evidence about real software debugging. The environment is synthetic and the results are
+about the synthetic environment only.
+
+Results: [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md).
+Design, fixed before the held-out run: [research/PHASE_1_BENCHMARK_SPEC.md](research/PHASE_1_BENCHMARK_SPEC.md).
+
+## Quick start
+
+```bash
+export PYTHONPATH=src                       # Windows cmd: set PYTHONPATH=src
+python -m unittest discover -s tests -t .   # 141 tests
+python -m chaosmind list-tasks
+python -m chaosmind run-task --task dev-balanced-00
+python -m chaosmind run --splits dev --replicates 5
+```
+
+No GPU, no network, no API key, no paid service, Python 3.10 or newer. See
+[docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 
 ## Mission
 
@@ -61,19 +88,36 @@ dependencies are introduced.
 | `experiments/` | Experiment definitions and their recorded results |
 | `benchmarks/` | Benchmark definitions, datasets and harnesses |
 | `docs/` | User and contributor documentation |
-| `src/chaosmind/` | Core Python package (not implemented yet) |
-| `tests/` | Automated tests |
-| `examples/` | Small runnable examples |
+| `src/chaosmind/` | Core Python package: benchmark, policies, inference, evaluation, reporting |
+| `tests/` | 141 automated tests (`unittest`, standard library only) |
+| `examples/` | Reserved for runnable examples |
 | `plugins/` | Domain and model plugins |
 | `scripts/` | Local development and maintenance scripts |
 | `.github/workflows/` | Continuous integration workflows |
 
 ## Documentation
 
+**Using the prototype**
+
+- [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) — install-free setup and first commands
+- [docs/BENCHMARK_GUIDE.md](docs/BENCHMARK_GUIDE.md) — task model, families, budgets, metrics
+- [docs/ALGORITHM_DESIGN.md](docs/ALGORITHM_DESIGN.md) — the mathematics, its assumptions and its limits
+- [docs/EXPERIMENT_REPRODUCTION.md](docs/EXPERIMENT_REPRODUCTION.md) — rerun a number and verify it
+
+**Research**
+
+- [research/PHASE_1_BENCHMARK_SPEC.md](research/PHASE_1_BENCHMARK_SPEC.md) — pre-registered design
+- [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md) — measured results and verdict
+- [research/RESEARCH_FINDINGS.md](research/RESEARCH_FINDINGS.md) — Phase 0 synthesis of prior art
+- [research/prior_art/REFERENCES.md](research/prior_art/REFERENCES.md) — 95 verified references
+- [research/prior_art/RESEARCH_GAPS.md](research/prior_art/RESEARCH_GAPS.md) — eight scored gaps
+
+**Project**
+
 - [VISION.md](VISION.md) — the long-term goal and its limits
 - [RESEARCH_CHARTER.md](RESEARCH_CHARTER.md) — method, hypotheses and claim discipline
-- [ARCHITECTURE.md](ARCHITECTURE.md) — system layers and interfaces
-- [ORIGINALITY_REVIEW.md](ORIGINALITY_REVIEW.md) — prior-art process (not started)
+- [ARCHITECTURE.md](ARCHITECTURE.md) — proposed system layers and interfaces
+- [ORIGINALITY_REVIEW.md](ORIGINALITY_REVIEW.md) — prior-art review record
 - [ROADMAP.md](ROADMAP.md) — phased plan with gates
 - [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute
 - [SECURITY.md](SECURITY.md) — security model and reporting

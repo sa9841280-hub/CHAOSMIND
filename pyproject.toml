@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chaosmind"
+version = "0.1.0"
+description = "Controlled synthetic benchmark for information-guided experiment selection."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "No license chosen yet" }
+authors = [{ name = "CHAOSMIND contributors" }]
+dependencies = []
+
+[project.scripts]
+chaosmind = "chaosmind.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
