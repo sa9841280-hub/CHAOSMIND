@@ -121,6 +121,15 @@ Code: `src/chaosmind/realworld/`; tests: 161 pass.
 
 **Gate:** met for the instrument. Evaluation remains on hold.
 
+## Phase 2.6 — Diagnostic model reliability and robustness (complete, 2026-12-12)
+
+Development-only. Failure analysis, uncertainty-aware model with abstention,
+mapping validation (Time-5: 9.63 candidates/test), robustness suite,
+readiness decision B (more development required). Frozen config untouched;
+candidate config hash fc3c9f74...
+
+**Gate:** met for the audit. Evaluation remains on hold.
+
 ## Phase 2.5 — Diagnostic model validation and evaluation readiness (complete, 2026-12-12)
 
 Development-only. Method-level reference map (coverage 0.986 / 0.885 / 0.961, but

@@ -105,6 +105,7 @@ class Episode:
     total_cost: float = 0.0
     budget: float = 0.0
     final_posterior_truth: float = 0.0
+    final_posterior: List[float] = field(default_factory=list)
     top1_correct: bool = False
     n_tests: int = 0
     selection_seconds: float = 0.0
@@ -191,6 +192,7 @@ def run_episode(task: RealWorldTask, policy: str, budget_fraction: float = 0.35,
     sel_seconds = time.time() - t0
     truth_mass = posterior[task.truth_index]
     top1 = max(range(n_h), key=lambda i: posterior[i]) == task.truth_index
+    final_posterior = list(posterior)
     ep = Episode(
         bug_id=task.bug_id,
         policy=policy,
@@ -200,6 +202,7 @@ def run_episode(task: RealWorldTask, policy: str, budget_fraction: float = 0.35,
         total_cost=total_cost,
         budget=budget,
         final_posterior_truth=truth_mass,
+        final_posterior=final_posterior,
         top1_correct=top1,
         n_tests=len(selected),
         selection_seconds=sel_seconds,

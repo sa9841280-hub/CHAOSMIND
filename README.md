@@ -48,6 +48,8 @@ a static test-to-source reference map ([research/PHASE_2_4_REFERENCE_MAP_REPORT.
 and a development-only selector harness ([research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md](research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md)).
 Phase 2.5 added diagnostic model validation, a runtime study, a frozen config and an
 evaluation-readiness audit (decision: B — another development phase needed).
+Phase 2.6 added failure analysis, an uncertainty-aware model with abstention,
+mapping validation and a robustness suite (decision: B — more development needed).
 
 ## Quick start
 

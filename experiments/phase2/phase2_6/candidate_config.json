@@ -1,0 +1,15 @@
+{
+  "version": "phase2.6-candidate-1",
+  "parent_hash": "0f848524088f0e3af39c44e76d9c800a9bd983c4439a8f439a276ef5040629c0",
+  "changes": [
+    "Add final_posterior to Episode (backward-compatible).",
+    "Add uncertainty module: reference_completeness, posterior_entropy, confidence, should_abstain, robust_likelihood.",
+    "Add proposed_selector wrapping eig_cost_aware with abstention threshold 0.30 and min selected 2.",
+    "Add method-level reference map module (already in 2.5)."
+  ],
+  "abstention_threshold": 0.3,
+  "min_selected": 2,
+  "origin": "development calibration on Lang-63 adversarial cases (Phase 2.6)",
+  "status": "candidate, not frozen",
+  "config_hash": "fc3c9f742a34e839f08c8790af4df645415bb9117766d502c5a0ad5152d94529"
+}
