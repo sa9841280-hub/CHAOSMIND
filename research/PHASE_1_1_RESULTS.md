@@ -85,8 +85,9 @@ The dev split gives the same pattern (medium +0.185 [+0.034, +0.385]; high +1.00
 
 Solution accuracy follows diagnosis accuracy closely and is in `analysis.json`.
 
-Selection overhead per episode (mean, all budgets): `eig_cost_aware` 0.21 ms,
-`scripted_shuffled` 0.05 ms, `scripted` and `random` below 0.02 ms. The shuffled policy costs a
+Selection overhead per episode (mean, eval split): `eig_cost_aware` 0.09 / 0.22 / 0.27 ms at
+low / medium / high budget, `scripted_shuffled` 0.02 / 0.05 / 0.07 ms, `scripted` and `random`
+below 0.02 ms at every budget. The shuffled policy costs a
 little more than `scripted` because it derives the permutation on every call. It stays far
 below the information policies.
 
