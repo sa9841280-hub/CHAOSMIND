@@ -1,0 +1,33 @@
+[2026-12-12T08:16:02Z] gate: project=Lang bug=63 methods=5
+[2026-12-12T08:16:05Z] checkout Lang-63b: 3.476s size=35M
+[2026-12-12T08:16:10Z] compile Lang-63b: 4.457s size=38M
+[2026-12-12T08:16:10Z] gate: 1 trigger method entries available
+[2026-12-12T08:16:11Z] gate: padded to 5 methods of org.apache.commons.lang.time.DurationFormatUtilsTest
+[2026-12-12T08:16:11Z] gate: comparing 5 methods
+GATE  org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281 d4j=1 aux=1 agree=yes executed=11
+[2026-12-12T08:16:12Z] gate method 1/5: org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281 d4j_failed=1 aux_failed=1 agree=yes
+GATE  org.apache.commons.lang.time.DurationFormatUtilsTest::testConstructor d4j=0 aux=0 agree=yes executed=11
+[2026-12-12T08:16:14Z] gate method 2/5: org.apache.commons.lang.time.DurationFormatUtilsTest::testConstructor d4j_failed=0 aux_failed=0 agree=yes
+GATE  org.apache.commons.lang.time.DurationFormatUtilsTest::testFormatDurationWords d4j=0 aux=0 agree=yes executed=11
+[2026-12-12T08:16:15Z] gate method 3/5: org.apache.commons.lang.time.DurationFormatUtilsTest::testFormatDurationWords d4j_failed=0 aux_failed=0 agree=yes
+GATE  org.apache.commons.lang.time.DurationFormatUtilsTest::testFormatDurationPluralWords d4j=0 aux=0 agree=yes executed=11
+[2026-12-12T08:16:17Z] gate method 4/5: org.apache.commons.lang.time.DurationFormatUtilsTest::testFormatDurationPluralWords d4j_failed=0 aux_failed=0 agree=yes
+GATE  org.apache.commons.lang.time.DurationFormatUtilsTest::testFormatDurationHMS d4j=0 aux=0 agree=yes executed=11
+[2026-12-12T08:16:19Z] gate method 5/5: org.apache.commons.lang.time.DurationFormatUtilsTest::testFormatDurationHMS d4j_failed=0 aux_failed=0 agree=yes
+
+[2026-12-12T08:16:19Z] gate: RESULT PASS - 5 method(s) agree between the two arms
+peak memory (cgroup): 440979456
+work disk used:       38M
+results rows:         1
+results.csv:
+phase,project,bug,revision,test_class,outcome,methods_total,methods_failed,seconds,valid
+steps.csv:
+Lang,63,63b,checkout,,,3.476,/work/gate/Lang-63
+Lang,63,63b,compile,,,4.457,/work/gate/Lang-63
+gate.csv:
+project,bug,class,method,d4j_failed,aux_failed,agree,aux_executed
+Lang,63,org.apache.commons.lang.time.DurationFormatUtilsTest,testJiraLang281,1,1,yes,11
+Lang,63,org.apache.commons.lang.time.DurationFormatUtilsTest,testConstructor,0,0,yes,11
+Lang,63,org.apache.commons.lang.time.DurationFormatUtilsTest,testFormatDurationWords,0,0,yes,11
+Lang,63,org.apache.commons.lang.time.DurationFormatUtilsTest,testFormatDurationPluralWords,0,0,yes,11
+Lang,63,org.apache.commons.lang.time.DurationFormatUtilsTest,testFormatDurationHMS,0,0,yes,11

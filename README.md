@@ -24,12 +24,14 @@ makes early experiments more informative. On the held-out split at the medium bu
 order beat a random permutation of itself by +0.213 BCCT (95% CI [+0.049, +0.438]). Against the
 shuffled baseline the cost-aware selector still wins (+0.230, [0.050, +0.484]).
 
-What does **not** exist: a general discovery engine, a language model, any execution of real code,
-and any evidence about real software debugging. The environment is synthetic and the results are
-about the synthetic environment only.
+What does **not** exist: a general discovery engine, a language model, any experiment on real code,
+and any evidence about real software debugging. The Phase 1 results are about the synthetic
+environment only.
 
-Phase 2 is a **feasibility study only**: a survey of public real-world failure benchmarks and a
-proposed protocol on Defects4J. No real bug has been run and no real-world result exists yet.
+Phase 2 is a **feasibility study only**: a survey of public real-world failure benchmarks, a
+proposed protocol on Defects4J, and an isolated environment for it. Real code was executed for the
+first time on 2026-12-12: three development bugs, as an environment pilot, to check that the
+harness works and to measure costs. That pilot is not a result about the research question.
 
 Results: [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md).
 Design, fixed before the held-out run: [research/PHASE_1_BENCHMARK_SPEC.md](research/PHASE_1_BENCHMARK_SPEC.md).
@@ -37,7 +39,10 @@ Order-bias follow-up (exploratory): [research/PHASE_1_1_RESULTS.md](research/PHA
 design in [research/PHASE_1_1_ORDER_BIAS_SPEC.md](research/PHASE_1_1_ORDER_BIAS_SPEC.md).
 Real-world benchmark survey (no experiment run):
 [research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md),
-proposed protocol in [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md).
+proposed protocol in [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md),
+isolation assessment in [research/PHASE_2_2_ISOLATION_ASSESSMENT.md](research/PHASE_2_2_ISOLATION_ASSESSMENT.md),
+and the verified environment in
+[research/PHASE_2_3_ENVIRONMENT_SETUP.md](research/PHASE_2_3_ENVIRONMENT_SETUP.md).
 
 ## Quick start
 

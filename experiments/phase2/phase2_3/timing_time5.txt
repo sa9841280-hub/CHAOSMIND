@@ -1,0 +1,18 @@
+[2026-12-12T08:14:27Z] checkout Time-5b: 3.411s size=21M
+[2026-12-12T08:14:33Z] compile Time-5b: 6.022s size=27M
+kind,seconds
+overhead,0.979
+overhead,1.011
+overhead,1.073
+full,1.180
+full,1.123
+full,1.247
+class: org.joda.time.TestPeriod_Basics
+peak memory (cgroup): 376008704
+work disk used:       27M
+results rows:         1
+results.csv:
+phase,project,bug,revision,test_class,outcome,methods_total,methods_failed,seconds,valid
+steps.csv:
+Time,5,5b,checkout,,,3.411,/work/timing/Time-5
+Time,5,5b,compile,,,6.022,/work/timing/Time-5

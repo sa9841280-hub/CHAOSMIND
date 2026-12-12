@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CHAOSMIND Phase 2.3 pinned auxiliary Ant target ("run.entry.class").
+
+  Why this file exists
+  The Defects4J command line (framework/bin/d4j/d4j-test) can only run one test
+  METHOD. framework/core/Project.pm:570 requires "class::method" and turns it
+  into -Dtest.entry.class=... -Dtest.entry.method=...
+
+  The framework build file (framework/projects/defects4j.build.xml) runs
+  <test name="${test.entry.class}" methods="${test.entry.method}"/>. If
+  test.entry.method is unset, Ant passes the literal "${test.entry.method}" and
+  no method runs. So the class cannot be run through the CLI.
+
+  This file imports the framework build file unchanged, so it inherits every
+  property, classpath, formatter and the project specific build file, and adds
+  ONE target that omits the "methods" attribute. Every method of the class then
+  runs. Nothing in the framework is modified.
+
+  Usage, with the same properties as the framework target plus ALLTESTS:
+
+    cd <checkout>
+    ant -f /opt/harness/ant/run-entry.xml
+        -Dd4j.home=/opt/defects4j
+        -Dbasedir=<checkout>
+        -Dtest.entry.class=org.apache.commons.lang3.math.NumberUtilsTest
+        -DOUTFILE=/work/out/run.failing
+        -DALLTESTS=/work/out/run.all
+        run.entry.class
+
+  OUTFILE receives one "class::method" line and a stack trace per failure.
+  ALLTESTS receives one line per executed test.
+  The exit code is not a verdict: haltonfailure="no", so the files are read
+  instead. See research/PHASE_2_EXPERIMENT_PROTOCOL.md section 4.
+-->
+<project name="chaosmind-run-entry" basedir="${basedir}" default="run.entry.class">
+
+    <!-- Same entry point, same imports, same properties as the framework. -->
+    <import file="${d4j.home}/framework/projects/defects4j.build.xml"/>
+
+    <target name="run.entry.class"
+            depends="compile.tests,update.all.tests"
+            description="Run every test method of one test class, once, in this JVM.">
+
+        <fail message="Property test.entry.class not set!" unless="test.entry.class"/>
+        <fail message="Property OUTFILE not set!" unless="OUTFILE"/>
+        <fail message="Property ALLTESTS not set!" unless="ALLTESTS"/>
+
+        <!-- Same classpath and same formatter as run.dev.tests, but one class,
+             and no "methods" attribute. -->
+        <junit printsummary="yes" haltonfailure="no" haltonerror="no"
+               fork="no" showOutput="true">
+            <classpath>
+                <pathelement location="${d4j.dir.classes.instrumented}"/>
+                <pathelement path="${formatter.jar}"/>
+                <pathelement path="${cobertura.jar}"/>
+                <path refid="d4j.test.classpath"/>
+            </classpath>
+            <sysproperty key="OUTFILE" value="${OUTFILE}"/>
+            <sysproperty key="ALLTESTS" value="${ALLTESTS}"/>
+            <formatter classname="edu.washington.cs.mut.testrunner.Formatter" usefile="false"/>
+            <test name="${test.entry.class}"/>
+        </junit>
+    </target>
+</project>

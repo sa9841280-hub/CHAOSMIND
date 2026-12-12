@@ -1,0 +1,6 @@
+# Keep the container harness byte-identical on every platform.
+# These files are copied into a Linux image and run with bash and Ant, so a
+# CRLF checkout on Windows would break the entrypoint.
+* text=auto
+benchmarks/phase2/** text eol=lf
+research/*.md text eol=lf

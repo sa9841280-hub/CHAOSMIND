@@ -1,0 +1,81 @@
+[2026-12-12T08:16:19Z] pilot bug Lang-63: start
+[2026-12-12T08:16:22Z] checkout Lang-63b: 3.388s size=35M
+[2026-12-12T08:16:26Z] compile Lang-63b: 4.334s size=38M
+[2026-12-12T08:16:27Z] pilot Lang-63: 85 test classes, 1 trigger class(es)
+PILOT Lang-63  org.apache.commons.lang.time.DurationFormatUtilsTest       fail    methods=11  failed=1   0.502s
+REPEAT Lang-63 run2 fail                    failed=1   identical_failures=yes
+[2026-12-12T08:16:28Z] pilot Lang-63 repeat 2: outcome=fail failed=1 identical=yes
+REPEAT Lang-63 run3 fail                    failed=1   identical_failures=yes
+[2026-12-12T08:16:29Z] pilot Lang-63 repeat 3: outcome=fail failed=1 identical=yes
+PILOT Lang-63  org.apache.commons.lang.StringUtilsSubstringTest           pass    methods=14  failed=0   0.518s
+PILOT Lang-63  org.apache.commons.lang.math.IntRangeTest                  pass    methods=17  failed=0   0.498s
+[2026-12-12T08:16:33Z] checkout Lang-63f: 3.388s size=35M
+[2026-12-12T08:16:37Z] compile Lang-63f: 4.399s size=38M
+FIXED  Lang-63  org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281 passes
+[2026-12-12T08:16:39Z] pilot Lang-63 fixed revision: org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281 passes
+[2026-12-12T08:16:39Z] pilot bug Lang-63: done, disk=76M
+[2026-12-12T08:16:39Z] pilot bug Lang-28: start
+[2026-12-12T08:16:42Z] checkout Lang-28b: 3.369s size=35M
+[2026-12-12T08:16:46Z] compile Lang-28b: 4.265s size=38M
+[2026-12-12T08:16:47Z] pilot Lang-28: 91 test classes, 1 trigger class(es)
+PILOT Lang-28  org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest fail    methods=1   failed=1   0.484s
+REPEAT Lang-28 run2 fail                    failed=1   identical_failures=yes
+[2026-12-12T08:16:48Z] pilot Lang-28 repeat 2: outcome=fail failed=1 identical=yes
+REPEAT Lang-28 run3 fail                    failed=1   identical_failures=yes
+[2026-12-12T08:16:48Z] pilot Lang-28 repeat 3: outcome=fail failed=1 identical=yes
+PILOT Lang-28  org.apache.commons.lang3.builder.EqualsBuilderTest         pass    methods=47  failed=0   0.491s
+PILOT Lang-28  org.apache.commons.lang3.mutable.MutableFloatTest          pass    methods=15  failed=0   0.517s
+[2026-12-12T08:16:53Z] checkout Lang-28f: 3.308s size=35M
+[2026-12-12T08:16:57Z] compile Lang-28f: 4.394s size=38M
+FIXED  Lang-28  org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping passes
+[2026-12-12T08:16:58Z] pilot Lang-28 fixed revision: org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping passes
+[2026-12-12T08:16:58Z] pilot bug Lang-28: done, disk=150M
+[2026-12-12T08:16:58Z] pilot bug Time-5: start
+[2026-12-12T08:17:02Z] checkout Time-5b: 3.413s size=21M
+[2026-12-12T08:17:08Z] compile Time-5b: 6.315s size=27M
+[2026-12-12T08:17:08Z] pilot Time-5: 148 test classes, 1 trigger class(es)
+PILOT Time-5   org.joda.time.TestPeriod_Basics                            fail    methods=81  failed=3   1.096s
+REPEAT Time-5  run2 fail                    failed=3   identical_failures=yes
+[2026-12-12T08:17:11Z] pilot Time-5 repeat 2: outcome=fail failed=3 identical=yes
+REPEAT Time-5  run3 fail                    failed=3   identical_failures=yes
+[2026-12-12T08:17:12Z] pilot Time-5 repeat 3: outcome=fail failed=3 identical=yes
+PILOT Time-5   org.joda.time.TestMutableInterval_Basics                   pass    methods=27  failed=0   1.188s
+PILOT Time-5   org.joda.time.chrono.gj.TestGregorianChronology            invalid methods=0   failed=1   1.079s
+[2026-12-12T08:17:18Z] checkout Time-5f: 3.313s size=21M
+[2026-12-12T08:17:24Z] compile Time-5f: 6.198s size=27M
+FIXED  Time-5   org.joda.time.TestPeriod_Basics::testNormalizedStandard_periodType_months1 passes
+[2026-12-12T08:17:26Z] pilot Time-5 fixed revision: org.joda.time.TestPeriod_Basics::testNormalizedStandard_periodType_months1 passes
+FIXED  Time-5   org.joda.time.TestPeriod_Basics::testNormalizedStandard_periodType_months2 passes
+[2026-12-12T08:17:29Z] pilot Time-5 fixed revision: org.joda.time.TestPeriod_Basics::testNormalizedStandard_periodType_months2 passes
+FIXED  Time-5   org.joda.time.TestPeriod_Basics::testNormalizedStandard_periodType_monthsWeeks passes
+[2026-12-12T08:17:31Z] pilot Time-5 fixed revision: org.joda.time.TestPeriod_Basics::testNormalizedStandard_periodType_monthsWeeks passes
+[2026-12-12T08:17:31Z] pilot bug Time-5: done, disk=203M
+
+[2026-12-12T08:17:31Z] pilot: results in /work/out/results.csv
+peak memory (cgroup): 604962816
+work disk used:       203M
+results rows:         10
+results.csv:
+phase,project,bug,revision,test_class,outcome,methods_total,methods_failed,seconds,valid
+pilot,Lang,63,63b,org.apache.commons.lang.time.DurationFormatUtilsTest,fail,11,1,0.502,1
+pilot,Lang,63,63b,org.apache.commons.lang.StringUtilsSubstringTest,pass,14,0,0.518,1
+pilot,Lang,63,63b,org.apache.commons.lang.math.IntRangeTest,pass,17,0,0.498,1
+pilot,Lang,28,28b,org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest,fail,1,1,0.484,1
+pilot,Lang,28,28b,org.apache.commons.lang3.builder.EqualsBuilderTest,pass,47,0,0.491,1
+pilot,Lang,28,28b,org.apache.commons.lang3.mutable.MutableFloatTest,pass,15,0,0.517,1
+pilot,Time,5,5b,org.joda.time.TestPeriod_Basics,fail,81,3,1.096,1
+pilot,Time,5,5b,org.joda.time.TestMutableInterval_Basics,pass,27,0,1.188,1
+pilot,Time,5,5b,org.joda.time.chrono.gj.TestGregorianChronology,invalid,0,1,1.079,0
+steps.csv:
+Lang,63,63b,checkout,,,3.388,/work/pilot/Lang-63-b
+Lang,63,63b,compile,,,4.334,/work/pilot/Lang-63-b
+Lang,63,63f,checkout,,,3.388,/work/pilot/Lang-63-f
+Lang,63,63f,compile,,,4.399,/work/pilot/Lang-63-f
+Lang,28,28b,checkout,,,3.369,/work/pilot/Lang-28-b
+Lang,28,28b,compile,,,4.265,/work/pilot/Lang-28-b
+Lang,28,28f,checkout,,,3.308,/work/pilot/Lang-28-f
+Lang,28,28f,compile,,,4.394,/work/pilot/Lang-28-f
+Time,5,5b,checkout,,,3.413,/work/pilot/Time-5-b
+Time,5,5b,compile,,,6.315,/work/pilot/Time-5-b
+Time,5,5f,checkout,,,3.313,/work/pilot/Time-5-f
+Time,5,5f,compile,,,6.198,/work/pilot/Time-5-f

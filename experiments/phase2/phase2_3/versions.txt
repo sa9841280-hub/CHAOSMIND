@@ -1,0 +1,17 @@
+[2026-12-12T08:08:56Z] versions start
+uname:      Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+os:         Ubuntu 24.04.5 LTS
+java:       openjdk version "11.0.33.1" 2026-11-17
+ant:        Apache Ant(TM) version 1.10.14 compiled on September 25 2023
+perl:       5.38.2
+subversion: 1.14.3
+git:        git version 2.43.0
+docker:     n/a inside the container
+defects4j:  metadata present
+active-bugs.csv Lang sha256: cb68d0b470c72142
+active-bugs.csv Time sha256: 29d5edb2fb6276d5
+active-bugs.csv Math sha256: b97c27418923cde4
+active-bugs.csv Chart sha256: 6710b4b26bce8f53
+lang repo:  44M
+peak memory (cgroup): 105811968
+work disk used:       28K

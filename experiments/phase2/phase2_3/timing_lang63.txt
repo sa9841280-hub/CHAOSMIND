@@ -1,0 +1,18 @@
+[2026-12-12T08:14:16Z] checkout Lang-63b: 3.552s size=35M
+[2026-12-12T08:14:21Z] compile Lang-63b: 4.304s size=38M
+kind,seconds
+overhead,0.468
+overhead,0.482
+overhead,0.437
+full,0.525
+full,0.533
+full,0.551
+class: org.apache.commons.lang.time.DurationFormatUtilsTest
+peak memory (cgroup): 512770048
+work disk used:       38M
+results rows:         1
+results.csv:
+phase,project,bug,revision,test_class,outcome,methods_total,methods_failed,seconds,valid
+steps.csv:
+Lang,63,63b,checkout,,,3.552,/work/timing/Lang-63
+Lang,63,63b,compile,,,4.304,/work/timing/Lang-63

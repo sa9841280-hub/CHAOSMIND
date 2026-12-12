@@ -1,0 +1,22 @@
+[2026-12-12T08:16:02Z] preflight start
+PASS  identity.non_root                  uid=1001 user=researcher groups=researcher
+PASS  rootfs.read_only                   writes to /, /etc, /opt, /usr are refused
+PASS  work.writable                      writable storage: /work only
+PASS  network.disabled                   interfaces=1 default_routes=0 dns=fails tcp443=blocked
+      1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+      1: lo    inet6 ::1/128 scope host \       valid_lft forever preferred_lft forever
+PASS  host.not_exposed                   no bind mount, no drvfs, no Docker socket, /mnt empty
+PASS  limits.active                      memory.max=4294967296 cpu.max=200000 100000 pids.max=512 npmax=4
+PASS  capabilities.dropped               CapEff=0000000000000000 (zero means no capability)
+PASS  privilege.no_new                   NoNewPrivs=1
+PASS  credentials.absent                 no ssh keys, cloud config, netrc, or secret env names
+PASS  toolchain.java11                   openjdk version "11.0.33.1" 2026-11-17
+PASS  toolchain.defects4j                csv missing
+INFO  image.metadata                     base=ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391 d4j_tag=v3.0.1 d4j_commit=6d54320e0db5a357f9ab38a8e4d2e5aead7e1c09 
+
+[2026-12-12T08:16:02Z] preflight: ALL CHECKS PASSED
+peak memory (cgroup): 71622656
+work disk used:       4.0K
+results rows:         1
+results.csv:
+phase,project,bug,revision,test_class,outcome,methods_total,methods_failed,seconds,valid

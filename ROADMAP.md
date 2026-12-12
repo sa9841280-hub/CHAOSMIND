@@ -75,9 +75,28 @@ bounded four-project subset with one action type (run one test class).
   with Docker Engine inside it is the recommendation. Installation needs one administrator command
   and one reboot, and awaits explicit approval.
 
-**Gate:** not met. The blocker is environmental, not scientific: WSL2 plus a container runtime must
-be installed with administrator rights. After that the gate is a container pre-flight on one
-development bug, a five-method validation of the class-level harness, then a three-bug pilot.
+**Gate:** the environment part is met (Phase 2.3); the scientific part is not.
+
+## Phase 2.3 — Verified research environment (complete, 2026-12-12)
+
+WSL2 + Ubuntu 24.04 + Docker Engine, installed with one administrator approval and no reboot. A
+pinned Defects4J `v3.0.1` image (`chaosmind/d4j:3.0.1`, digest `sha256:5fe8778f...`, 2.07 GB) runs
+with no network, a read-only root filesystem, no host mount, no capabilities and resource limits.
+
+- Pre-flight: 10 of 10 security checks pass, inside the container, repeated after a restart.
+- Five-method validation gate of the class-level Ant target against `d4j test -t`: **pass, 5 of 5**.
+- Three-bug development pilot (Lang-63, Lang-28, Time-5): 9 class runs, 8 valid, repeatable, and
+  every trigger test fails on the buggy revision and passes on the fixed one.
+- Measured: class run 0.48–1.25 s, compile 4.2–6.6 s, peak container memory 781 MB, peak work disk
+  203 MB. Fixed overhead is **86–88 %** of a class run, which makes the equal-wall-clock track very
+  likely uninformative (rule fixed in advance in Phase 2.1).
+
+Harness in `benchmarks/phase2/`; record and limits in
+[research/PHASE_2_3_ENVIRONMENT_SETUP.md](research/PHASE_2_3_ENVIRONMENT_SETUP.md); logs in
+`experiments/phase2/phase2_3/`. No evaluation bug was touched and no experiment ran.
+
+**Gate:** met for the environment. The next gate is the selector harness, the static reference map,
+the leak checks and the frozen development-set costs, before any evaluation bug is touched.
 
 ## Phase 2 — Experiment substrate
 
