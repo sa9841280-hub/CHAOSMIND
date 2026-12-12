@@ -8,8 +8,8 @@ version = "0.1.0"
 description = "Controlled synthetic benchmark for information-guided experiment selection."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "No license chosen yet" }
-authors = [{ name = "CHAOSMIND contributors" }]
+license = { file = "LICENSE" }
+authors = [{ name = "Austin Sakthivel" }]
 dependencies = []
 
 [project.scripts]

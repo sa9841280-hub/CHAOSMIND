@@ -3,8 +3,8 @@
 CHAOSMIND is designed to run experiments automatically. That makes safety part of the
 architecture, not an afterthought.
 
-**Status:** design phase. There is no runnable code yet, so there are no known
-vulnerabilities. This document sets the rules that the future code must follow.
+**Status:** research prototype. Runnable code exists (benchmark, CLI, diagnostic
+evidence layer, demos). The controls below still apply to all of it.
 
 ## Threat model
 

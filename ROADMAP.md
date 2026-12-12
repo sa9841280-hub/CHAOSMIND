@@ -188,7 +188,7 @@ is measured.
 
 ## Known gaps to close early
 
-- No license chosen yet. Needed before outside contributions can be accepted.
+- License: Apache License, Version 2.0 (see LICENSE).
 - No CI workflow yet. Code and tests now exist, so the workflow can be added; it has not been.
 - Packaging exists as a minimal `pyproject.toml`. It has not been published to any index and is
   not needed for local use (`PYTHONPATH=src` is enough).

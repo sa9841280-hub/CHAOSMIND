@@ -1,7 +1,7 @@
 {
-  "project_dir": "C:/Users/austi/AppData/Local/Temp/d4j_time5",
-  "source_root": "C:\\Users\\austi\\AppData\\Local\\Temp\\d4j_time5\\src\\main\\java",
-  "test_root": "C:\\Users\\austi\\AppData\\Local\\Temp\\d4j_time5\\src\\test",
+  "project_dir": "C:/Users/<user>/AppData/Local/Temp/d4j_time5",
+  "source_root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\d4j_time5\\src\\main\\java",
+  "test_root": "C:\\Users\\<user>\\AppData\\Local\\Temp\\d4j_time5\\src\\test",
   "n_source_classes": 157,
   "n_test_classes": 155,
   "mapped_tests": 143,

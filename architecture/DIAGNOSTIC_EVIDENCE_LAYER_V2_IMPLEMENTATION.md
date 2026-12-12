@@ -23,6 +23,9 @@ Status: minimal prototype. No existing file modified except README/ROADMAP.
 - High SBFL score does not override contradictory coverage.
 - Abstention allowed.
 - No manufactured probabilities.
+- known_incorrect requires verified coverage completeness.
+- Inferred edges cannot produce known_correct.
+- SBFL is correlated with dynamic coverage, not independent.
 
 ## 3. Extension points
 

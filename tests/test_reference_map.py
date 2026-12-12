@@ -9,10 +9,17 @@ import unittest
 from chaosmind.realworld.reference_map import build_reference_map
 from chaosmind.realworld.selector_harness import build_task, run_calibration
 
-DATA = "C:/Users/austi/AppData/Local/Temp/d4j_lang63"
+# Optional external integration test. Set CHAOSMIND_DEFECTS4J_DIR to a Defects4J
+# Lang-63 checkout directory to enable it. The default test suite does not
+# require Defects4J and skips this test when the variable is unset or points
+# at a missing directory.
+DATA = os.environ.get("CHAOSMIND_DEFECTS4J_DIR", "").strip()
 
 
-@unittest.skipUnless(os.path.isdir(DATA), "dev bug checkout not present")
+@unittest.skipUnless(
+    bool(DATA) and os.path.isdir(DATA),
+    "optional: set CHAOSMIND_DEFECTS4J_DIR to a Defects4J Lang-63 checkout",
+)
 class TestReferenceMap(unittest.TestCase):
     def test_reference_map_smoke(self):
         r = build_reference_map(DATA)

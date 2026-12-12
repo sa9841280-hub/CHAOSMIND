@@ -1,7 +1,9 @@
 # Architecture
 
-**Status: design only.** No component is implemented. This document describes the intended
-shape so that early work goes in the right places. It is a proposal, not a commitment.
+**Status: design plus partial implementation.** The experiment-selection benchmark,
+the diagnostic evidence layer v2 prototype and the demonstrations are implemented.
+This document still describes the intended overall shape. It is a proposal for the
+not-yet-implemented parts.
 
 ## Principles that shape the design
 

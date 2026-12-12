@@ -21,3 +21,6 @@ Thumbs.db
 # Generated results are kept on purpose under experiments/, but a pilot run
 # made outside the documented run ids should not be committed.
 experiments/phase1/pilot-*/
+
+# Generated demo outputs (reproducible; do not commit)
+demos/**/out/

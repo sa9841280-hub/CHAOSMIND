@@ -40,7 +40,7 @@ Measured on 2026-12-12, read-only, before any install:
 | CPU / RAM | 16 logical processors / 24,208 MB |
 | Disk | `C:` 382.7 GB used, 92.7 GB free |
 | Hypervisor | Present; service `vmcompute` running |
-| Administrator session | No (`AUSTIN\austi`, not in Administrators) |
+| Administrator session | No (account name redacted, not in Administrators) |
 | WSL | **Not installed** (`wsl --status`, `wsl --version`, `wsl --list --verbose` all say so) |
 | Linux distributions | **None** |
 | Docker | **None**: not on `PATH`, no service, no `C:\Program Files\Docker`, no `C:\ProgramData\Docker` |
@@ -97,9 +97,9 @@ performed at any point.
 | Enabled `VirtualMachinePlatform` | Windows optional features | The lightweight VM that WSL2 uses |
 | Installed the WSL program (3.0.5.0) | Windows application | `wsl.exe` |
 | Installed the `Ubuntu-24.04` distribution | `%LOCALAPPDATA%\Packages\...` (WSL disk) | The research environment |
-| Created `.wslconfig` | `C:\Users\austi\.wslconfig` | Memory, CPU and swap caps for the VM |
+| Created `.wslconfig` | `C:\Users\<user>\.wslconfig` | Memory, CPU and swap caps for the VM |
 
-`C:\Users\austi\.wslconfig` as it now reads:
+`C:\Users\<user>\.wslconfig` as it now reads:
 
 ```ini
 [wsl2]
@@ -111,7 +111,7 @@ guiApplications=false
 
 Nothing else was changed. No firewall rule, no Defender setting, no BitLocker, no group policy, no
 account, no environment variable, no PATH entry, no browser or Office setting. No file outside
-`C:\Users\austi\.wslconfig` was created on the Windows side.
+`C:\Users\<user>\.wslconfig` was created on the Windows side.
 
 ## 4. Ubuntu configuration (step 3)
 

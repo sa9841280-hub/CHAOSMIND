@@ -62,8 +62,10 @@ class DynamicCollector:
     """Observed coverage: components executed by each test."""
 
     def collect(self, coverage: Dict[str, Set[str]],
-                collection_failures: List[str] = None) -> List[EvidenceRecord]:
+                collection_failures: List[str] = None,
+                coverage_complete: set = None) -> List[EvidenceRecord]:
         collection_failures = collection_failures or []
+        coverage_complete = coverage_complete or set()
         out: List[EvidenceRecord] = []
         for test, comps in coverage.items():
             if not comps:
@@ -76,7 +78,8 @@ class DynamicCollector:
                     direct=True,
                     known_limitations=["requires runnable tests and instrumentation"],
                     reproducibility="deterministic given run",
-                    raw={"observed": True, "empty": True},
+                    raw={"observed": True, "empty": True,
+                         "coverage_complete": test in coverage_complete},
                 ))
                 continue
             for c in comps:
@@ -89,7 +92,8 @@ class DynamicCollector:
                     direct=True,
                     known_limitations=["requires runnable tests and instrumentation"],
                     reproducibility="deterministic given run",
-                    raw={"observed": True},
+                    raw={"observed": True,
+                         "coverage_complete": test in coverage_complete},
                 ))
         for t in collection_failures:
             out.append(EvidenceRecord(
@@ -134,6 +138,8 @@ class SBFLCollector:
                     known_limitations=["ranking, not causality; needs pass/fail outcomes"],
                     reproducibility="deterministic given outcomes",
                     weight=score,
+                    suspiciousness=score,
+                    correlated_with="dynamic_coverage",
                     raw={"ochiai": score, "a": a, "b": b, "c": c, "d": d},
                 ))
         return out

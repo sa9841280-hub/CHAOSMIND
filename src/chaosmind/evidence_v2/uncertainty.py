@@ -6,24 +6,33 @@ from .evidence import EvidenceState
 
 
 def decide_state(has_dynamic_for_test: bool, comp_in_dynamic: bool,
-                has_static_for_test: bool, comp_in_static: bool,
+                has_direct_static_for_test: bool, comp_in_direct_static: bool,
+                has_inferred_static_for_test: bool, comp_in_inferred_static: bool,
+                coverage_complete: bool,
                 has_sbfl: bool, sbfl_high: bool) -> EvidenceState:
     # Missing evidence is not negative evidence.
-    if has_dynamic_for_test and has_static_for_test:
-        if comp_in_dynamic and comp_in_static:
+    has_static = has_direct_static_for_test or has_inferred_static_for_test
+    comp_in_static = comp_in_direct_static or comp_in_inferred_static
+    if has_dynamic_for_test and has_static:
+        if comp_in_dynamic and comp_in_direct_static:
             return EvidenceState.KNOWN_CORRECT
-        if (not comp_in_dynamic) and comp_in_static:
-            return EvidenceState.KNOWN_INCORRECT
-        if comp_in_dynamic and (not comp_in_static):
-            # dynamic says yes, static says no -> conflict -> unknown
+        if comp_in_dynamic and (not comp_in_direct_static) and comp_in_inferred_static:
+            return EvidenceState.INCOMPLETE
+        if comp_in_dynamic and not comp_in_static:
             return EvidenceState.UNKNOWN
+        if (not comp_in_dynamic) and comp_in_direct_static:
+            if coverage_complete:
+                return EvidenceState.KNOWN_INCORRECT
+            return EvidenceState.INCOMPLETE
+        if (not comp_in_dynamic) and (not comp_in_direct_static) and comp_in_inferred_static:
+            return EvidenceState.INCOMPLETE
         return EvidenceState.UNKNOWN
-    if has_dynamic_for_test and not has_static_for_test:
+    if has_dynamic_for_test and not has_static:
         if comp_in_dynamic:
             return EvidenceState.INCOMPLETE
         return EvidenceState.UNKNOWN
-    if (not has_dynamic_for_test) and has_static_for_test:
-        if comp_in_static:
+    if (not has_dynamic_for_test) and has_static:
+        if comp_in_direct_static or comp_in_inferred_static:
             return EvidenceState.INCOMPLETE
         return EvidenceState.UNKNOWN
     return EvidenceState.UNKNOWN

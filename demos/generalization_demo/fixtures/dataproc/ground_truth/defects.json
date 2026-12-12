@@ -1,0 +1,5 @@
+{"defects": [
+  {"id": "Dp1", "file": "transform.py", "function": "filter_nulls"},
+  {"id": "Dp2", "file": "transform.py", "function": "group_by"},
+  {"id": "Dp3", "file": "aggregate.py", "function": "top_n"}
+]}

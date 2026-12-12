@@ -1,0 +1,7 @@
+{
+  "defects": [
+    {"id": "D1", "file": "calc.py", "function": "divide"},
+    {"id": "D2", "file": "stats.py", "function": "mean"},
+    {"id": "D3", "file": "pipeline.py", "function": "run"}
+  ]
+}

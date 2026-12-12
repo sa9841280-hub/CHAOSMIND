@@ -1,0 +1,5 @@
+{"defects": [
+  {"id": "S1", "file": "machine.py", "function": "transition"},
+  {"id": "S2", "file": "machine.py", "function": "retry_count"},
+  {"id": "S3", "file": "workflow.py", "function": "run_workflow"}
+]}

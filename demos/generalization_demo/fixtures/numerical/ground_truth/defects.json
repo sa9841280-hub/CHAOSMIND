@@ -1,0 +1,5 @@
+{"defects": [
+  {"id": "N1", "file": "mathops.py", "function": "clamp"},
+  {"id": "N2", "file": "mathops.py", "function": "safe_sqrt"},
+  {"id": "N3", "file": "mathops.py", "function": "normalize"}
+]}

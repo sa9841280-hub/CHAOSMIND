@@ -7,8 +7,8 @@ right now are research and review, not features.
 
 - Read [RESEARCH_CHARTER.md](RESEARCH_CHARTER.md). The claim discipline applies to everyone.
 - Open an issue before large work, so we agree on scope.
-- No license has been chosen yet. Until then, reuse terms are unclear — ask in an issue before
-  you plan to redistribute the code.
+- The project is licensed under the Apache License, Version 2.0. See LICENSE.
+  Contributions are accepted under the same license.
 
 ## What we need most
 
@@ -30,9 +30,10 @@ right now are research and review, not features.
 
 ## Development setup
 
-The project has no runnable code yet, so there is nothing to install.
+The project has runnable code: a benchmark, a CLI and a diagnostic evidence layer.
+See README.md for the current command set.
 
-When code lands, expect this shape:
+When working on it, expect this shape:
 
 ```bash
 python -m venv .venv
@@ -41,8 +42,8 @@ source .venv/Scripts/activate
 # Linux / macOS
 source .venv/bin/activate
 
-pip install -e ".[dev]"
-python -m pytest
+pip install -e .
+PYTHONPATH=src python -m unittest discover -s tests -t .
 ```
 
 Python is the initial core language. Rust appears only where a measurement justifies it.

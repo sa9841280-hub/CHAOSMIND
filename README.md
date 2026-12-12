@@ -1,114 +1,143 @@
 # CHAOSMIND
 
-**Autonomous Engineering Discovery Infrastructure** — a programmable research system for
-discovering, experimenting with and validating engineering solutions.
+**Autonomous engineering discovery infrastructure** — a programmable research
+system for discovering, experimenting with and validating engineering
+solutions.
 
-## Status
+Status: **research prototype, version 0.1**. Development only. Evaluation
+remains closed. No paid APIs, no cloud services, no external repositories.
 
-**Research prototype.** A working, tested benchmark exists in `src/chaosmind/`. It studies one
-narrow question on synthetic tasks:
+## What CHAOSMIND is
 
-> When does information-guided experiment selection outperform logical falsification and
-> simpler selection strategies under heterogeneous experiment costs, outcome noise and
-> different budgets?
+CHAOSMIND studies one narrow question on controlled tasks:
 
-What exists: a deterministic task generator (48 tasks), six pre-registered selection policies plus
-one exploratory policy, a follow-up `scripted_shuffled` baseline, an episode runner with an
-enforced budget, metrics with bootstrap confidence intervals, a command-line interface, and 159
-automated tests.
+> When does information-guided experiment selection outperform logical
+> falsification and simpler selection strategies, under heterogeneous
+> experiment costs, outcome noise and different budgets?
 
-The follow-up baseline is a non-adaptive random permutation of the declared experiment order. It
-is used only by the Phase 1.1 investigation and is never part of the pre-registered comparison.
-That investigation found that the declared order itself was unusually good, because the generator
-makes early experiments more informative. On the held-out split at the medium budget the declared
-order beat a random permutation of itself by +0.213 BCCT (95% CI [+0.049, +0.438]). Against the
-shuffled baseline the cost-aware selector still wins (+0.230, [0.050, +0.484]).
+The first application domain is software engineering and AI workflow
+reliability. The long-term vision is general-purpose and extensible. See
+[RESEARCH_CHARTER.md](RESEARCH_CHARTER.md) and [VISION.md](VISION.md).
 
-What does **not** exist: a general discovery engine, a language model, any experiment on real code,
-and any evidence about real software debugging. The Phase 1 results are about the synthetic
-environment only.
+## What currently works
 
-Phase 2 is a **feasibility study only**: a survey of public real-world failure benchmarks, a
-proposed protocol on Defects4J, and an isolated environment for it. Real code was executed for the
-first time on 2026-12-12: three development bugs, as an environment pilot, to check that the
-harness works and to measure costs. That pilot is not a result about the research question.
+- A deterministic task generator (48 tasks: 24 dev split, 24 eval split).
+- Six pre-registered selection policies plus one exploratory policy.
+- A follow-up `scripted_shuffled` baseline (Phase 1.1, exploratory only).
+- An episode runner with an enforced budget.
+- Metrics with bootstrap confidence intervals.
+- A command-line interface (`chaosmind`).
+- A diagnostic evidence layer v2 prototype (`src/chaosmind/evidence_v2/`).
+- A debugging demonstration on a synthetic target with three defects.
+- A hidden-defect discovery demonstration using a differential oracle.
+- A three-fixture generalization demonstration.
+- 194 automated tests (standard library `unittest` only).
 
-Results: [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md).
-Design, fixed before the held-out run: [research/PHASE_1_BENCHMARK_SPEC.md](research/PHASE_1_BENCHMARK_SPEC.md).
-Order-bias follow-up (exploratory): [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md),
-design in [research/PHASE_1_1_ORDER_BIAS_SPEC.md](research/PHASE_1_1_ORDER_BIAS_SPEC.md).
-Real-world benchmark survey (no experiment run):
-[research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md),
-proposed protocol in [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md),
-isolation assessment in [research/PHASE_2_2_ISOLATION_ASSESSMENT.md](research/PHASE_2_2_ISOLATION_ASSESSMENT.md),
-and the verified environment in
-[research/PHASE_2_3_ENVIRONMENT_SETUP.md](research/PHASE_2_3_ENVIRONMENT_SETUP.md).
-Phase 2.4 added a credential audit ([research/PHASE_2_4_SECURITY_AUDIT.md](research/PHASE_2_4_SECURITY_AUDIT.md)),
-a static test-to-source reference map ([research/PHASE_2_4_REFERENCE_MAP_REPORT.md](research/PHASE_2_4_REFERENCE_MAP_REPORT.md))
-and a development-only selector harness ([research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md](research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md)).
-Phase 2.5 added diagnostic model validation, a runtime study, a frozen config and an
-evaluation-readiness audit (decision: B — another development phase needed).
-Phase 2.6 added failure analysis, an uncertainty-aware model with abstention,
-mapping validation and a robustness suite (decision: B — more development needed).
-Phase 2.9 implemented the minimal diagnostic evidence layer v2 prototype under
-src/chaosmind/evidence_v2/ (10 adversarial tests pass).
+## What has been experimentally demonstrated
 
-## Quick start
+- Phase 1: information-guided selection beats a strong scripted baseline on
+  the held-out split at the medium budget. Full numbers in
+  [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md).
+- Phase 1.1: the declared task order itself is unusually good; the
+  cost-aware selector still wins against a shuffled baseline.
+- Phase 2.4-2.12: a development-only diagnostic model study on Defects4J
+  (Lang-28, Lang-63, Time-5) plus a local evidence layer v2 prototype.
+  Decisions recorded per phase in `research/PHASE_2_*`.
+- Debugging demo: SBFL surfaces 2 of 3 defects; the third (calc::divide) has
+  no failing test and is invisible until discovery runs.
+- Discovery demo: all 3 defects exposed by boundary-value and selected
+  strategies; 23 failing tests in the combined suite.
+- Generalization demo: all 3 defects exposed in all 3 fixtures by boundary
+  and selected strategies (random misses 1 in dataproc).
+
+All demonstrations use synthetic fixtures. No real repository has been
+validated.
+
+## What remains unproven
+
+- No experiment on real code beyond a three-bug environment pilot.
+- Mapping precision of the diagnostic model is unknown (no independent
+  ground truth without dynamic tracing).
+- SBFL threshold is uncalibrated.
+- Hidden defects without a failing test are not detectable by coverage or
+  SBFL alone.
+- No calibrated accuracy claim is made for any diagnostic component.
+- Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+## Requirements
+
+- Python 3.10 or newer (3.12 used for development).
+- No GPU, no internet, no API key, no language model, no paid service.
+- Standard library only. No third-party Python packages are required.
+
+## Install
 
 ```bash
-export PYTHONPATH=src                       # Windows cmd: set PYTHONPATH=src
-python -m unittest discover -s tests -t .   # 159 tests
+cd CHAOSMIND
+export PYTHONPATH=src            # Windows cmd: set PYTHONPATH=src
+# optional editable install:
+pip install -e .
+```
+
+## Reproduce the core benchmark
+
+```bash
+cd CHAOSMIND
+export PYTHONPATH=src
+python -m unittest discover -s tests -t .          # 194 tests
 python -m chaosmind list-tasks
 python -m chaosmind run-task --task dev-balanced-00
 python -m chaosmind run --splits dev --replicates 5
-python -m chaosmind order-bias --splits dev --replicates 1   # exploratory follow-up
 ```
 
-No GPU, no network, no API key, no paid service, Python 3.10 or newer. See
-[docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
+Reproducibility details: [docs/EXPERIMENT_REPRODUCTION.md](docs/EXPERIMENT_REPRODUCTION.md).
 
-## Mission
+## Reproduce the demonstrations
 
-Build a programmable, model-agnostic infrastructure that can:
+Debugging demonstration:
 
-1. understand complex engineering problems,
-2. research possible approaches,
-3. generate hypotheses,
-4. design experiments,
-5. execute controlled tests,
-6. evaluate evidence,
-7. progressively discover better solutions.
+```bash
+cd CHAOSMIND/demos/debugging_demo
+python diagnose.py
+python evaluate.py
+python discover.py
+python evaluate_discovery.py
+```
 
-The system should combine large language models, classical algorithms, mathematical
-optimization, specialized machine-learning models, experimentation engines, causal analysis,
-counterfactual reasoning, reproducible scientific evaluation and extensible engineering
-domain modules.
+Generalization demonstration:
 
-## First research hypothesis
+```bash
+cd CHAOSMIND/demos/generalization_demo
+python harness.py
+python evaluate.py
+```
 
-> An information-guided experimental intelligence system can identify reliable engineering
-> solutions with fewer experiments by selecting experiments according to expected information
-> gain, execution cost and uncertainty.
+Evidence Layer V2 tests:
 
-The first application domain is **software engineering and AI workflow reliability**. The
-long-term vision stays general-purpose and extensible. See [RESEARCH_CHARTER.md](RESEARCH_CHARTER.md).
+```bash
+cd CHAOSMIND
+PYTHONPATH=src python -m unittest tests.test_evidence_v2 -v
+```
 
-## Engineering principles
+## Fresh-checkout status
 
-- Modular architecture
-- Model independence
-- Reproducible experiments
-- Evidence-based decisions
-- Extensible plugin interfaces
-- Local-first development
-- Zero-cost development wherever possible
-- Strict sandboxing and permissions
-- Human approval for potentially destructive actions
-- Comprehensive testing and documentation
+Verified on 2026-12-12 with a clean worktree at commit `e83e327`
+(Phase 2.9):
 
-Python is the initial core language. Rust is considered only when measured performance
-requirements justify it. No paid APIs, paid cloud services or mandatory commercial
-dependencies are introduced.
+- `PYTHONPATH=src python -m unittest discover -s tests -t .` ran 171 tests,
+  all pass.
+- Core Phase 1 and Phase 2.1-2.9 commands work from a fresh checkout.
+
+The following are **not** in the committed history and require the current
+working tree:
+
+- Phase 2.10, 2.11, 2.12 reports and the Phase 2.12 evidence layer changes
+  (23 additional tests, 194 total).
+- All files under `demos/` and `tests/fixtures/`.
+
+So a fresh clone reproduces the core prototype but not the latest diagnostic
+work or the demonstrations. This is a known gap until the working tree is
+committed.
 
 ## Repository layout
 
@@ -116,56 +145,75 @@ dependencies are introduced.
 | --- | --- |
 | `research/` | Research notes, hypotheses, prior-art reviews, experiment protocols |
 | `architecture/` | Architecture decisions and design documents |
-| `experiments/` | Experiment definitions and their recorded results |
-| `benchmarks/` | Benchmark definitions, datasets and harnesses |
+| `experiments/` | Experiment definitions and recorded results |
+| `benchmarks/` | Benchmark definitions and harnesses |
 | `docs/` | User and contributor documentation |
-| `src/chaosmind/` | Core Python package: benchmark, policies, inference, evaluation, reporting |
-| `tests/` | 161 automated tests (`unittest`, standard library only) |
+| `src/chaosmind/` | Core Python package |
+| `tests/` | 194 automated tests (`unittest`, standard library only) |
+| `demos/` | Debugging, discovery and generalization demonstrations |
 | `examples/` | Reserved for runnable examples |
 | `plugins/` | Domain and model plugins |
-| `scripts/` | Local development and maintenance scripts |
-| `.github/workflows/` | Continuous integration workflows |
 
-## Documentation
+## Architecture
 
-**Using the prototype**
+The design is documented in [ARCHITECTURE.md](ARCHITECTURE.md) and
+[architecture/DIAGNOSTIC_EVIDENCE_LAYER_V2.md](architecture/DIAGNOSTIC_EVIDENCE_LAYER_V2.md).
+The implemented core covers the experiment-selection benchmark and the
+diagnostic evidence layer v2 prototype. Hypothesis generation, model
+backends, and real-code execution are not implemented.
 
-- [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) — install-free setup and first commands
-- [docs/BENCHMARK_GUIDE.md](docs/BENCHMARK_GUIDE.md) — task model, families, budgets, metrics
-- [docs/ALGORITHM_DESIGN.md](docs/ALGORITHM_DESIGN.md) — the mathematics, its assumptions and its limits
-- [docs/EXPERIMENT_REPRODUCTION.md](docs/EXPERIMENT_REPRODUCTION.md) — rerun a number and verify it
+## Evidence Layer V2
 
-**Research**
+Location: `src/chaosmind/evidence_v2/`.
 
-- [research/PHASE_1_BENCHMARK_SPEC.md](research/PHASE_1_BENCHMARK_SPEC.md) — pre-registered design
-- [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md) — measured results and verdict
-- [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md) — order-bias follow-up (exploratory)
-- [research/PHASE_1_1_ORDER_BIAS_SPEC.md](research/PHASE_1_1_ORDER_BIAS_SPEC.md) — follow-up design, fixed before the run
-- [research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md) — survey of real-world failure benchmarks (no run)
-- [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md) — proposed real-world protocol, revised after audit, not run
-- [research/PHASE_2_1_PROTOCOL_AUDIT.md](research/PHASE_2_1_PROTOCOL_AUDIT.md) — audit of the protocol against Defects4J v3.0.1
-- [research/PHASE_2_1_PILOT_RESULTS.md](research/PHASE_2_1_PILOT_RESULTS.md) — pilot attempt, environment blocker, no test run
-- [research/PHASE_2_2_ISOLATION_ASSESSMENT.md](research/PHASE_2_2_ISOLATION_ASSESSMENT.md) — isolation options, recommended WSL2 + Docker Engine, plan awaiting approval
-- [research/RESEARCH_FINDINGS.md](research/RESEARCH_FINDINGS.md) — Phase 0 synthesis of prior art
-- [research/prior_art/REFERENCES.md](research/prior_art/REFERENCES.md) — 95 verified references
-- [research/prior_art/RESEARCH_GAPS.md](research/prior_art/RESEARCH_GAPS.md) — eight scored gaps
+Modules:
 
-**Project**
+- `evidence.py` — `EvidenceRecord` with provenance, suspiciousness,
+  correlation metadata.
+- `collection.py` — `StaticCollector`, `DynamicCollector`, `SBFLCollector`.
+- `validation.py` — `validate_evidence`, `detect_contradictions`,
+  `deduplicate_records`.
+- `fusion.py` — `fuse` into per-(test, component) states with direct vs
+  inferred edge tracking.
+- `uncertainty.py` — `decide_state` with abstention.
+- `audit.py` — `AuditTrail` with state and conflict counts.
 
-- [VISION.md](VISION.md) — the long-term goal and its limits
-- [RESEARCH_CHARTER.md](RESEARCH_CHARTER.md) — method, hypotheses and claim discipline
-- [ARCHITECTURE.md](ARCHITECTURE.md) — proposed system layers and interfaces
-- [ORIGINALITY_REVIEW.md](ORIGINALITY_REVIEW.md) — prior-art review record
-- [ROADMAP.md](ROADMAP.md) — phased plan with gates
-- [CONTRIBUTING.md](CONTRIBUTING.md) — how to contribute
-- [SECURITY.md](SECURITY.md) — security model and reporting
+Key rules:
+
+- Missing evidence is not negative evidence.
+- A structurally complete map is not a correct map.
+- SBFL is marked correlated with dynamic coverage and never counts as
+  independent confirmation.
+- Abstention is a valid and preferred outcome.
+
+## Tests
+
+```bash
+cd CHAOSMIND
+PYTHONPATH=src python -m unittest discover -s tests -t .
+```
+
+Expected: 194 tests collected; 192 pass and 2 optional skips without
+Defects4J, 194 pass when Defects4J is configured via
+CHAOSMIND_DEFECTS4J_DIR (on the current working tree).
+
+## Limitations
+
+- Synthetic fixtures only. No real repository validated.
+- Licensed under the Apache License, Version 2.0 (see LICENSE).
+- Continuous integration is configured in `.github/workflows/tests.yml`.
+- Some documentation still describes an earlier design-only phase.
+- Demos require the uncommitted working tree (see Fresh-checkout status).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The highest-value contributions are
+prior-art reviews, experiment protocols, and small well-tested utilities.
 
 ## License
 
-No license has been chosen yet. Until one is added, the default copyright rules apply and the
-project is **not** open for reuse. This is a known gap, tracked in [ROADMAP.md](ROADMAP.md).
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE).
 
-## Get involved
+## Technical review
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The highest-value early contributions are
-prior-art reviews and experiment protocols, not code.
+Detailed technical review: [research/CHAOSMIND_V0_1_TECHNICAL_REVIEW.md](research/CHAOSMIND_V0_1_TECHNICAL_REVIEW.md).

@@ -34,6 +34,8 @@ class EvidenceRecord:
     known_limitations: List[str] = field(default_factory=list)
     reproducibility: str = ""
     weight: float = 1.0
+    suspiciousness: float = 0.0
+    correlated_with: Optional[str] = None
     raw: Dict[str, Any] = field(default_factory=dict)
     unresolved: bool = False
     conflict: bool = False
