@@ -1,0 +1,2146 @@
+{
+  "project_dir": "C:/Users/austi/AppData/Local/Temp/d4j_lang63",
+  "source_root": "C:\\Users\\austi\\AppData\\Local\\Temp\\d4j_lang63\\src\\java",
+  "test_root": "C:\\Users\\austi\\AppData\\Local\\Temp\\d4j_lang63\\src\\test",
+  "n_source_classes": 77,
+  "n_test_classes": 140,
+  "mapped_tests": 130,
+  "unmapped_tests": [
+    "org.apache.commons.lang.AllLangTestSuite",
+    "org.apache.commons.lang.LangTestSuite",
+    "org.apache.commons.lang.builder.BuilderTestSuite",
+    "org.apache.commons.lang.enums.Extended2Enum",
+    "org.apache.commons.lang.exception.ExceptionTestSuite",
+    "org.apache.commons.lang.math.MathTestSuite",
+    "org.apache.commons.lang.mutable.MutableTestSuite",
+    "org.apache.commons.lang.oldenum.Extended2Enum",
+    "org.apache.commons.lang.text.TextTestSuite",
+    "org.apache.commons.lang.time.TimeTestSuite"
+  ],
+  "ambiguous_tests": [
+    "org.apache.commons.lang.NumberRangeTest",
+    "org.apache.commons.lang.NumberUtilsTest",
+    "org.apache.commons.lang.enums.Broken1Enum",
+    "org.apache.commons.lang.enums.Broken1OperationEnum",
+    "org.apache.commons.lang.enums.Broken2Enum",
+    "org.apache.commons.lang.enums.Broken2OperationEnum",
+    "org.apache.commons.lang.enums.Broken3Enum",
+    "org.apache.commons.lang.enums.Broken3OperationEnum",
+    "org.apache.commons.lang.enums.Broken4OperationEnum",
+    "org.apache.commons.lang.enums.Broken5OperationEnum",
+    "org.apache.commons.lang.enums.ColorEnum",
+    "org.apache.commons.lang.enums.DummyEnum",
+    "org.apache.commons.lang.enums.EnumEqualsTest",
+    "org.apache.commons.lang.enums.EnumTest",
+    "org.apache.commons.lang.enums.EnumTestSuite",
+    "org.apache.commons.lang.enums.EnumUtilsTest",
+    "org.apache.commons.lang.enums.Extended1Enum",
+    "org.apache.commons.lang.enums.Extended3Enum",
+    "org.apache.commons.lang.enums.Nest",
+    "org.apache.commons.lang.enums.NestBroken",
+    "org.apache.commons.lang.enums.NestLinked",
+    "org.apache.commons.lang.enums.NestReferenced",
+    "org.apache.commons.lang.enums.OperationEnum",
+    "org.apache.commons.lang.enums.ValuedColorEnum",
+    "org.apache.commons.lang.enums.ValuedEnumTest",
+    "org.apache.commons.lang.enums.ValuedLanguageEnum",
+    "org.apache.commons.lang.math.DoubleRangeTest",
+    "org.apache.commons.lang.math.FloatRangeTest",
+    "org.apache.commons.lang.math.IntRangeTest",
+    "org.apache.commons.lang.math.LongRangeTest",
+    "org.apache.commons.lang.math.NumberRangeTest",
+    "org.apache.commons.lang.math.NumberUtilsTest",
+    "org.apache.commons.lang.oldenum.Broken1Enum",
+    "org.apache.commons.lang.oldenum.Broken1OperationEnum",
+    "org.apache.commons.lang.oldenum.Broken2Enum",
+    "org.apache.commons.lang.oldenum.Broken2OperationEnum",
+    "org.apache.commons.lang.oldenum.Broken3Enum",
+    "org.apache.commons.lang.oldenum.Broken3OperationEnum",
+    "org.apache.commons.lang.oldenum.Broken4OperationEnum",
+    "org.apache.commons.lang.oldenum.Broken5OperationEnum",
+    "org.apache.commons.lang.oldenum.ColorEnum",
+    "org.apache.commons.lang.oldenum.DummyEnum",
+    "org.apache.commons.lang.oldenum.EnumTest",
+    "org.apache.commons.lang.oldenum.EnumTestSuite",
+    "org.apache.commons.lang.oldenum.EnumUtilsTest",
+    "org.apache.commons.lang.oldenum.Extended1Enum",
+    "org.apache.commons.lang.oldenum.Extended3Enum",
+    "org.apache.commons.lang.oldenum.Nest",
+    "org.apache.commons.lang.oldenum.NestBroken",
+    "org.apache.commons.lang.oldenum.NestLinked",
+    "org.apache.commons.lang.oldenum.NestReferenced",
+    "org.apache.commons.lang.oldenum.OperationEnum",
+    "org.apache.commons.lang.oldenum.ValuedColorEnum",
+    "org.apache.commons.lang.oldenum.ValuedEnumTest"
+  ],
+  "mapping_coverage": 0.9285714285714286,
+  "source_classes": [
+    "org.apache.commons.lang.ArrayUtils",
+    "org.apache.commons.lang.BitField",
+    "org.apache.commons.lang.BooleanUtils",
+    "org.apache.commons.lang.CharEncoding",
+    "org.apache.commons.lang.CharRange",
+    "org.apache.commons.lang.CharSet",
+    "org.apache.commons.lang.CharSetUtils",
+    "org.apache.commons.lang.CharUtils",
+    "org.apache.commons.lang.ClassUtils",
+    "org.apache.commons.lang.Entities",
+    "org.apache.commons.lang.IllegalClassException",
+    "org.apache.commons.lang.IncompleteArgumentException",
+    "org.apache.commons.lang.IntHashMap",
+    "org.apache.commons.lang.LocaleUtils",
+    "org.apache.commons.lang.NotImplementedException",
+    "org.apache.commons.lang.NullArgumentException",
+    "org.apache.commons.lang.NumberRange",
+    "org.apache.commons.lang.NumberUtils",
+    "org.apache.commons.lang.ObjectUtils",
+    "org.apache.commons.lang.RandomStringUtils",
+    "org.apache.commons.lang.SerializationException",
+    "org.apache.commons.lang.SerializationUtils",
+    "org.apache.commons.lang.StringEscapeUtils",
+    "org.apache.commons.lang.StringUtils",
+    "org.apache.commons.lang.SystemUtils",
+    "org.apache.commons.lang.UnhandledException",
+    "org.apache.commons.lang.Validate",
+    "org.apache.commons.lang.WordUtils",
+    "org.apache.commons.lang.builder.CompareToBuilder",
+    "org.apache.commons.lang.builder.EqualsBuilder",
+    "org.apache.commons.lang.builder.HashCodeBuilder",
+    "org.apache.commons.lang.builder.ReflectionToStringBuilder",
+    "org.apache.commons.lang.builder.StandardToStringStyle",
+    "org.apache.commons.lang.builder.ToStringBuilder",
+    "org.apache.commons.lang.builder.ToStringStyle",
+    "org.apache.commons.lang.enums.Enum",
+    "org.apache.commons.lang.enums.EnumUtils",
+    "org.apache.commons.lang.enums.ValuedEnum",
+    "org.apache.commons.lang.exception.ExceptionUtils",
+    "org.apache.commons.lang.exception.Nestable",
+    "org.apache.commons.lang.exception.NestableDelegate",
+    "org.apache.commons.lang.exception.NestableError",
+    "org.apache.commons.lang.exception.NestableException",
+    "org.apache.commons.lang.exception.NestableRuntimeException",
+    "org.apache.commons.lang.math.DoubleRange",
+    "org.apache.commons.lang.math.FloatRange",
+    "org.apache.commons.lang.math.Fraction",
+    "org.apache.commons.lang.math.IntRange",
+    "org.apache.commons.lang.math.JVMRandom",
+    "org.apache.commons.lang.math.LongRange",
+    "org.apache.commons.lang.math.NumberRange",
+    "org.apache.commons.lang.math.NumberUtils",
+    "org.apache.commons.lang.math.RandomUtils",
+    "org.apache.commons.lang.math.Range",
+    "org.apache.commons.lang.mutable.Mutable",
+    "org.apache.commons.lang.mutable.MutableBoolean",
+    "org.apache.commons.lang.mutable.MutableByte",
+    "org.apache.commons.lang.mutable.MutableDouble",
+    "org.apache.commons.lang.mutable.MutableFloat",
+    "org.apache.commons.lang.mutable.MutableInt",
+    "org.apache.commons.lang.mutable.MutableLong",
+    "org.apache.commons.lang.mutable.MutableObject",
+    "org.apache.commons.lang.mutable.MutableShort",
+    "org.apache.commons.lang.oldenum.Enum",
+    "org.apache.commons.lang.oldenum.EnumUtils",
+    "org.apache.commons.lang.oldenum.ValuedEnum",
+    "org.apache.commons.lang.text.CompositeFormat",
+    "org.apache.commons.lang.text.StrBuilder",
+    "org.apache.commons.lang.text.StrLookup",
+    "org.apache.commons.lang.text.StrMatcher",
+    "org.apache.commons.lang.text.StrSubstitutor",
+    "org.apache.commons.lang.text.StrTokenizer",
+    "org.apache.commons.lang.time.DateFormatUtils",
+    "org.apache.commons.lang.time.DateUtils",
+    "org.apache.commons.lang.time.DurationFormatUtils",
+    "org.apache.commons.lang.time.FastDateFormat",
+    "org.apache.commons.lang.time.StopWatch"
+  ],
+  "tests": {
+    "org.apache.commons.lang.AllLangTestSuite": {
+      "test_class": "org.apache.commons.lang.AllLangTestSuite",
+      "simple": "AllLangTestSuite",
+      "package": "org.apache.commons.lang",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.ArrayUtilsAddTest": {
+      "test_class": "org.apache.commons.lang.ArrayUtilsAddTest",
+      "simple": "ArrayUtilsAddTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.ArrayUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.ArrayUtilsRemoveTest": {
+      "test_class": "org.apache.commons.lang.ArrayUtilsRemoveTest",
+      "simple": "ArrayUtilsRemoveTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.ArrayUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.ArrayUtilsTest": {
+      "test_class": "org.apache.commons.lang.ArrayUtilsTest",
+      "simple": "ArrayUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.ArrayUtils",
+        "org.apache.commons.lang.StringUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.BitFieldTest": {
+      "test_class": "org.apache.commons.lang.BitFieldTest",
+      "simple": "BitFieldTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.BitField"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.BooleanUtilsTest": {
+      "test_class": "org.apache.commons.lang.BooleanUtilsTest",
+      "simple": "BooleanUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.BooleanUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.CharEncodingTest": {
+      "test_class": "org.apache.commons.lang.CharEncodingTest",
+      "simple": "CharEncodingTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.CharEncoding",
+        "org.apache.commons.lang.SystemUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.CharRangeTest": {
+      "test_class": "org.apache.commons.lang.CharRangeTest",
+      "simple": "CharRangeTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.CharRange",
+        "org.apache.commons.lang.SerializationUtils",
+        "org.apache.commons.lang.math.Range"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.CharSetTest": {
+      "test_class": "org.apache.commons.lang.CharSetTest",
+      "simple": "CharSetTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.ArrayUtils",
+        "org.apache.commons.lang.CharRange",
+        "org.apache.commons.lang.CharSet",
+        "org.apache.commons.lang.SerializationUtils"
+      ],
+      "candidate_count": 4,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.CharSetUtilsTest": {
+      "test_class": "org.apache.commons.lang.CharSetUtilsTest",
+      "simple": "CharSetUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.CharSetUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.CharUtilsPerfTest": {
+      "test_class": "org.apache.commons.lang.CharUtilsPerfTest",
+      "simple": "CharUtilsPerfTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.CharSet",
+        "org.apache.commons.lang.CharUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.CharUtilsTest": {
+      "test_class": "org.apache.commons.lang.CharUtilsTest",
+      "simple": "CharUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.BooleanUtils",
+        "org.apache.commons.lang.CharUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.ClassUtilsTest": {
+      "test_class": "org.apache.commons.lang.ClassUtilsTest",
+      "simple": "ClassUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.ArrayUtils",
+        "org.apache.commons.lang.ClassUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.EntitiesPerformanceTest": {
+      "test_class": "org.apache.commons.lang.EntitiesPerformanceTest",
+      "simple": "EntitiesPerformanceTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.Entities"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.EntitiesTest": {
+      "test_class": "org.apache.commons.lang.EntitiesTest",
+      "simple": "EntitiesTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.Entities"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.IllegalClassExceptionTest": {
+      "test_class": "org.apache.commons.lang.IllegalClassExceptionTest",
+      "simple": "IllegalClassExceptionTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.IllegalClassException"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.IncompleteArgumentExceptionTest": {
+      "test_class": "org.apache.commons.lang.IncompleteArgumentExceptionTest",
+      "simple": "IncompleteArgumentExceptionTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.IncompleteArgumentException"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.IntHashMapTest": {
+      "test_class": "org.apache.commons.lang.IntHashMapTest",
+      "simple": "IntHashMapTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.IntHashMap"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.LangTestSuite": {
+      "test_class": "org.apache.commons.lang.LangTestSuite",
+      "simple": "LangTestSuite",
+      "package": "org.apache.commons.lang",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.LocaleUtilsTest": {
+      "test_class": "org.apache.commons.lang.LocaleUtilsTest",
+      "simple": "LocaleUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.LocaleUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.NotImplementedExceptionTest": {
+      "test_class": "org.apache.commons.lang.NotImplementedExceptionTest",
+      "simple": "NotImplementedExceptionTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.NotImplementedException",
+        "org.apache.commons.lang.SystemUtils",
+        "org.apache.commons.lang.exception.NestableException"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.NullArgumentExceptionTest": {
+      "test_class": "org.apache.commons.lang.NullArgumentExceptionTest",
+      "simple": "NullArgumentExceptionTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.NullArgumentException"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.NumberRangeTest": {
+      "test_class": "org.apache.commons.lang.NumberRangeTest",
+      "simple": "NumberRangeTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.NumberRange",
+        "org.apache.commons.lang.math.NumberRange"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [
+        "NumberRange"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.NumberUtilsTest": {
+      "test_class": "org.apache.commons.lang.NumberUtilsTest",
+      "simple": "NumberUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.NumberUtils",
+        "org.apache.commons.lang.SystemUtils",
+        "org.apache.commons.lang.math.NumberUtils"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "NumberUtils"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.ObjectUtilsTest": {
+      "test_class": "org.apache.commons.lang.ObjectUtilsTest",
+      "simple": "ObjectUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.ObjectUtils",
+        "org.apache.commons.lang.SerializationUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.RandomStringUtilsTest": {
+      "test_class": "org.apache.commons.lang.RandomStringUtilsTest",
+      "simple": "RandomStringUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.RandomStringUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.SerializationUtilsTest": {
+      "test_class": "org.apache.commons.lang.SerializationUtilsTest",
+      "simple": "SerializationUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.SerializationException",
+        "org.apache.commons.lang.SerializationUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.StringEscapeUtilsTest": {
+      "test_class": "org.apache.commons.lang.StringEscapeUtilsTest",
+      "simple": "StringEscapeUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.StringEscapeUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.StringUtilsEqualsIndexOfTest": {
+      "test_class": "org.apache.commons.lang.StringUtilsEqualsIndexOfTest",
+      "simple": "StringUtilsEqualsIndexOfTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.StringUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.StringUtilsIsTest": {
+      "test_class": "org.apache.commons.lang.StringUtilsIsTest",
+      "simple": "StringUtilsIsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.StringUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.StringUtilsSubstringTest": {
+      "test_class": "org.apache.commons.lang.StringUtilsSubstringTest",
+      "simple": "StringUtilsSubstringTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.StringUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.StringUtilsTest": {
+      "test_class": "org.apache.commons.lang.StringUtilsTest",
+      "simple": "StringUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.StringUtils",
+        "org.apache.commons.lang.WordUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.StringUtilsTrimEmptyTest": {
+      "test_class": "org.apache.commons.lang.StringUtilsTrimEmptyTest",
+      "simple": "StringUtilsTrimEmptyTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.StringUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.SystemUtilsTest": {
+      "test_class": "org.apache.commons.lang.SystemUtilsTest",
+      "simple": "SystemUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.SystemUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.UnhandledExceptionTest": {
+      "test_class": "org.apache.commons.lang.UnhandledExceptionTest",
+      "simple": "UnhandledExceptionTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.UnhandledException",
+        "org.apache.commons.lang.exception.Nestable"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.ValidateTest": {
+      "test_class": "org.apache.commons.lang.ValidateTest",
+      "simple": "ValidateTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.Validate"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.WordUtilsTest": {
+      "test_class": "org.apache.commons.lang.WordUtilsTest",
+      "simple": "WordUtilsTest",
+      "package": "org.apache.commons.lang",
+      "candidates": [
+        "org.apache.commons.lang.WordUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.BuilderTestSuite": {
+      "test_class": "org.apache.commons.lang.builder.BuilderTestSuite",
+      "simple": "BuilderTestSuite",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.builder.CompareToBuilderTest": {
+      "test_class": "org.apache.commons.lang.builder.CompareToBuilderTest",
+      "simple": "CompareToBuilderTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.CompareToBuilder",
+        "org.apache.commons.lang.builder.EqualsBuilder"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.DefaultToStringStyleTest": {
+      "test_class": "org.apache.commons.lang.builder.DefaultToStringStyleTest",
+      "simple": "DefaultToStringStyleTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.ToStringBuilder",
+        "org.apache.commons.lang.builder.ToStringStyle"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.EqualsBuilderTest": {
+      "test_class": "org.apache.commons.lang.builder.EqualsBuilderTest",
+      "simple": "EqualsBuilderTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.EqualsBuilder"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.HashCodeBuilderAndEqualsBuilderTest": {
+      "test_class": "org.apache.commons.lang.builder.HashCodeBuilderAndEqualsBuilderTest",
+      "simple": "HashCodeBuilderAndEqualsBuilderTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.EqualsBuilder",
+        "org.apache.commons.lang.builder.HashCodeBuilder"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.HashCodeBuilderTest": {
+      "test_class": "org.apache.commons.lang.builder.HashCodeBuilderTest",
+      "simple": "HashCodeBuilderTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.HashCodeBuilder"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.MultiLineToStringStyleTest": {
+      "test_class": "org.apache.commons.lang.builder.MultiLineToStringStyleTest",
+      "simple": "MultiLineToStringStyleTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.SystemUtils",
+        "org.apache.commons.lang.builder.ToStringBuilder",
+        "org.apache.commons.lang.builder.ToStringStyle"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.NoFieldNamesToStringStyleTest": {
+      "test_class": "org.apache.commons.lang.builder.NoFieldNamesToStringStyleTest",
+      "simple": "NoFieldNamesToStringStyleTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.ToStringBuilder",
+        "org.apache.commons.lang.builder.ToStringStyle"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.ReflectionToStringBuilderExcludeTest": {
+      "test_class": "org.apache.commons.lang.builder.ReflectionToStringBuilderExcludeTest",
+      "simple": "ReflectionToStringBuilderExcludeTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.ArrayUtils",
+        "org.apache.commons.lang.builder.ReflectionToStringBuilder"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.ShortPrefixToStringStyleTest": {
+      "test_class": "org.apache.commons.lang.builder.ShortPrefixToStringStyleTest",
+      "simple": "ShortPrefixToStringStyleTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.ToStringBuilder",
+        "org.apache.commons.lang.builder.ToStringStyle"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.SimpleToStringStyleTest": {
+      "test_class": "org.apache.commons.lang.builder.SimpleToStringStyleTest",
+      "simple": "SimpleToStringStyleTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.ToStringBuilder",
+        "org.apache.commons.lang.builder.ToStringStyle"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.StandardToStringStyleTest": {
+      "test_class": "org.apache.commons.lang.builder.StandardToStringStyleTest",
+      "simple": "StandardToStringStyleTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.StandardToStringStyle",
+        "org.apache.commons.lang.builder.ToStringBuilder"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.ToStringBuilderTest": {
+      "test_class": "org.apache.commons.lang.builder.ToStringBuilderTest",
+      "simple": "ToStringBuilderTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.ReflectionToStringBuilder",
+        "org.apache.commons.lang.builder.ToStringBuilder",
+        "org.apache.commons.lang.builder.ToStringStyle"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.builder.ToStringStyleTest": {
+      "test_class": "org.apache.commons.lang.builder.ToStringStyleTest",
+      "simple": "ToStringStyleTest",
+      "package": "org.apache.commons.lang.builder",
+      "candidates": [
+        "org.apache.commons.lang.builder.ToStringStyle"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Broken1Enum": {
+      "test_class": "org.apache.commons.lang.enums.Broken1Enum",
+      "simple": "Broken1Enum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Broken1OperationEnum": {
+      "test_class": "org.apache.commons.lang.enums.Broken1OperationEnum",
+      "simple": "Broken1OperationEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Broken2Enum": {
+      "test_class": "org.apache.commons.lang.enums.Broken2Enum",
+      "simple": "Broken2Enum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Broken2OperationEnum": {
+      "test_class": "org.apache.commons.lang.enums.Broken2OperationEnum",
+      "simple": "Broken2OperationEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Broken3Enum": {
+      "test_class": "org.apache.commons.lang.enums.Broken3Enum",
+      "simple": "Broken3Enum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Broken3OperationEnum": {
+      "test_class": "org.apache.commons.lang.enums.Broken3OperationEnum",
+      "simple": "Broken3OperationEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Broken4OperationEnum": {
+      "test_class": "org.apache.commons.lang.enums.Broken4OperationEnum",
+      "simple": "Broken4OperationEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum",
+        "org.apache.commons.lang.enums.ValuedEnum"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [
+        "Enum",
+        "ValuedEnum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Broken5OperationEnum": {
+      "test_class": "org.apache.commons.lang.enums.Broken5OperationEnum",
+      "simple": "Broken5OperationEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.ColorEnum": {
+      "test_class": "org.apache.commons.lang.enums.ColorEnum",
+      "simple": "ColorEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.DummyEnum": {
+      "test_class": "org.apache.commons.lang.enums.DummyEnum",
+      "simple": "DummyEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.EnumEqualsTest": {
+      "test_class": "org.apache.commons.lang.enums.EnumEqualsTest",
+      "simple": "EnumEqualsTest",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.EnumTest": {
+      "test_class": "org.apache.commons.lang.enums.EnumTest",
+      "simple": "EnumTest",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.SerializationUtils",
+        "org.apache.commons.lang.enums.Enum",
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.EnumTestSuite": {
+      "test_class": "org.apache.commons.lang.enums.EnumTestSuite",
+      "simple": "EnumTestSuite",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.EnumUtilsTest": {
+      "test_class": "org.apache.commons.lang.enums.EnumUtilsTest",
+      "simple": "EnumUtilsTest",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.EnumUtils",
+        "org.apache.commons.lang.oldenum.EnumUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [
+        "EnumUtils"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Extended1Enum": {
+      "test_class": "org.apache.commons.lang.enums.Extended1Enum",
+      "simple": "Extended1Enum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Extended2Enum": {
+      "test_class": "org.apache.commons.lang.enums.Extended2Enum",
+      "simple": "Extended2Enum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.enums.Extended3Enum": {
+      "test_class": "org.apache.commons.lang.enums.Extended3Enum",
+      "simple": "Extended3Enum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.Nest": {
+      "test_class": "org.apache.commons.lang.enums.Nest",
+      "simple": "Nest",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.NestBroken": {
+      "test_class": "org.apache.commons.lang.enums.NestBroken",
+      "simple": "NestBroken",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.NestLinked": {
+      "test_class": "org.apache.commons.lang.enums.NestLinked",
+      "simple": "NestLinked",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.NestReferenced": {
+      "test_class": "org.apache.commons.lang.enums.NestReferenced",
+      "simple": "NestReferenced",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.OperationEnum": {
+      "test_class": "org.apache.commons.lang.enums.OperationEnum",
+      "simple": "OperationEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.ValuedColorEnum": {
+      "test_class": "org.apache.commons.lang.enums.ValuedColorEnum",
+      "simple": "ValuedColorEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.ValuedEnum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "ValuedEnum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.ValuedEnumTest": {
+      "test_class": "org.apache.commons.lang.enums.ValuedEnumTest",
+      "simple": "ValuedEnumTest",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.SerializationUtils",
+        "org.apache.commons.lang.enums.ValuedEnum",
+        "org.apache.commons.lang.oldenum.ValuedEnum"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "ValuedEnum"
+      ],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.enums.ValuedLanguageEnum": {
+      "test_class": "org.apache.commons.lang.enums.ValuedLanguageEnum",
+      "simple": "ValuedLanguageEnum",
+      "package": "org.apache.commons.lang.enums",
+      "candidates": [
+        "org.apache.commons.lang.enums.ValuedEnum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "ValuedEnum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.exception.AbstractNestableTestCase": {
+      "test_class": "org.apache.commons.lang.exception.AbstractNestableTestCase",
+      "simple": "AbstractNestableTestCase",
+      "package": "org.apache.commons.lang.exception",
+      "candidates": [
+        "org.apache.commons.lang.exception.Nestable"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.exception.ExceptionTestSuite": {
+      "test_class": "org.apache.commons.lang.exception.ExceptionTestSuite",
+      "simple": "ExceptionTestSuite",
+      "package": "org.apache.commons.lang.exception",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.exception.ExceptionUtilsTestCase": {
+      "test_class": "org.apache.commons.lang.exception.ExceptionUtilsTestCase",
+      "simple": "ExceptionUtilsTestCase",
+      "package": "org.apache.commons.lang.exception",
+      "candidates": [
+        "org.apache.commons.lang.SystemUtils",
+        "org.apache.commons.lang.exception.ExceptionUtils",
+        "org.apache.commons.lang.exception.NestableException",
+        "org.apache.commons.lang.exception.NestableRuntimeException"
+      ],
+      "candidate_count": 4,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.exception.NestableDelegateTestCase": {
+      "test_class": "org.apache.commons.lang.exception.NestableDelegateTestCase",
+      "simple": "NestableDelegateTestCase",
+      "package": "org.apache.commons.lang.exception",
+      "candidates": [
+        "org.apache.commons.lang.exception.ExceptionUtils",
+        "org.apache.commons.lang.exception.Nestable",
+        "org.apache.commons.lang.exception.NestableDelegate"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.exception.NestableErrorTestCase": {
+      "test_class": "org.apache.commons.lang.exception.NestableErrorTestCase",
+      "simple": "NestableErrorTestCase",
+      "package": "org.apache.commons.lang.exception",
+      "candidates": [
+        "org.apache.commons.lang.exception.Nestable",
+        "org.apache.commons.lang.exception.NestableError"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.exception.NestableExceptionTestCase": {
+      "test_class": "org.apache.commons.lang.exception.NestableExceptionTestCase",
+      "simple": "NestableExceptionTestCase",
+      "package": "org.apache.commons.lang.exception",
+      "candidates": [
+        "org.apache.commons.lang.exception.Nestable",
+        "org.apache.commons.lang.exception.NestableException"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.exception.NestableRuntimeExceptionTestCase": {
+      "test_class": "org.apache.commons.lang.exception.NestableRuntimeExceptionTestCase",
+      "simple": "NestableRuntimeExceptionTestCase",
+      "package": "org.apache.commons.lang.exception",
+      "candidates": [
+        "org.apache.commons.lang.exception.Nestable",
+        "org.apache.commons.lang.exception.NestableRuntimeException"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.AbstractRangeTest": {
+      "test_class": "org.apache.commons.lang.math.AbstractRangeTest",
+      "simple": "AbstractRangeTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.math.Range"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.DoubleRangeTest": {
+      "test_class": "org.apache.commons.lang.math.DoubleRangeTest",
+      "simple": "DoubleRangeTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.math.DoubleRange",
+        "org.apache.commons.lang.math.NumberRange",
+        "org.apache.commons.lang.math.Range"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "NumberRange"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.FloatRangeTest": {
+      "test_class": "org.apache.commons.lang.math.FloatRangeTest",
+      "simple": "FloatRangeTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.math.FloatRange",
+        "org.apache.commons.lang.math.NumberRange",
+        "org.apache.commons.lang.math.Range"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "NumberRange"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.FractionTest": {
+      "test_class": "org.apache.commons.lang.math.FractionTest",
+      "simple": "FractionTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.math.Fraction"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.IntRangeTest": {
+      "test_class": "org.apache.commons.lang.math.IntRangeTest",
+      "simple": "IntRangeTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.math.IntRange",
+        "org.apache.commons.lang.math.NumberRange",
+        "org.apache.commons.lang.math.Range"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "NumberRange"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.LongRangeTest": {
+      "test_class": "org.apache.commons.lang.math.LongRangeTest",
+      "simple": "LongRangeTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.math.LongRange",
+        "org.apache.commons.lang.math.NumberRange",
+        "org.apache.commons.lang.math.Range"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "NumberRange"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.MathTestSuite": {
+      "test_class": "org.apache.commons.lang.math.MathTestSuite",
+      "simple": "MathTestSuite",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.math.NumberRangeTest": {
+      "test_class": "org.apache.commons.lang.math.NumberRangeTest",
+      "simple": "NumberRangeTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.NumberRange",
+        "org.apache.commons.lang.math.IntRange",
+        "org.apache.commons.lang.math.NumberRange",
+        "org.apache.commons.lang.math.Range"
+      ],
+      "candidate_count": 4,
+      "ambiguous_refs": [
+        "NumberRange"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.NumberUtilsTest": {
+      "test_class": "org.apache.commons.lang.math.NumberUtilsTest",
+      "simple": "NumberUtilsTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.NumberUtils",
+        "org.apache.commons.lang.SystemUtils",
+        "org.apache.commons.lang.math.NumberUtils"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "NumberUtils"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.RandomUtilsTest": {
+      "test_class": "org.apache.commons.lang.math.RandomUtilsTest",
+      "simple": "RandomUtilsTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.math.JVMRandom",
+        "org.apache.commons.lang.math.RandomUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.math.RangeTest": {
+      "test_class": "org.apache.commons.lang.math.RangeTest",
+      "simple": "RangeTest",
+      "package": "org.apache.commons.lang.math",
+      "candidates": [
+        "org.apache.commons.lang.math.Range"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableBooleanTest": {
+      "test_class": "org.apache.commons.lang.mutable.MutableBooleanTest",
+      "simple": "MutableBooleanTest",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableBoolean"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableByteTest": {
+      "test_class": "org.apache.commons.lang.mutable.MutableByteTest",
+      "simple": "MutableByteTest",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableByte"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableDoubleTest": {
+      "test_class": "org.apache.commons.lang.mutable.MutableDoubleTest",
+      "simple": "MutableDoubleTest",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableDouble"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableFloatTest": {
+      "test_class": "org.apache.commons.lang.mutable.MutableFloatTest",
+      "simple": "MutableFloatTest",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableFloat"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableIntTest": {
+      "test_class": "org.apache.commons.lang.mutable.MutableIntTest",
+      "simple": "MutableIntTest",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableInt",
+        "org.apache.commons.lang.mutable.MutableLong"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableLongTest": {
+      "test_class": "org.apache.commons.lang.mutable.MutableLongTest",
+      "simple": "MutableLongTest",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableLong"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableObjectTest": {
+      "test_class": "org.apache.commons.lang.mutable.MutableObjectTest",
+      "simple": "MutableObjectTest",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableObject"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableShortTest": {
+      "test_class": "org.apache.commons.lang.mutable.MutableShortTest",
+      "simple": "MutableShortTest",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableShort"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.mutable.MutableTestSuite": {
+      "test_class": "org.apache.commons.lang.mutable.MutableTestSuite",
+      "simple": "MutableTestSuite",
+      "package": "org.apache.commons.lang.mutable",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.oldenum.Broken1Enum": {
+      "test_class": "org.apache.commons.lang.oldenum.Broken1Enum",
+      "simple": "Broken1Enum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Broken1OperationEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.Broken1OperationEnum",
+      "simple": "Broken1OperationEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Broken2Enum": {
+      "test_class": "org.apache.commons.lang.oldenum.Broken2Enum",
+      "simple": "Broken2Enum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Broken2OperationEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.Broken2OperationEnum",
+      "simple": "Broken2OperationEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Broken3Enum": {
+      "test_class": "org.apache.commons.lang.oldenum.Broken3Enum",
+      "simple": "Broken3Enum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Broken3OperationEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.Broken3OperationEnum",
+      "simple": "Broken3OperationEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Broken4OperationEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.Broken4OperationEnum",
+      "simple": "Broken4OperationEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum",
+        "org.apache.commons.lang.oldenum.ValuedEnum"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [
+        "Enum",
+        "ValuedEnum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Broken5OperationEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.Broken5OperationEnum",
+      "simple": "Broken5OperationEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.ColorEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.ColorEnum",
+      "simple": "ColorEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.DummyEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.DummyEnum",
+      "simple": "DummyEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.EnumTest": {
+      "test_class": "org.apache.commons.lang.oldenum.EnumTest",
+      "simple": "EnumTest",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.SerializationUtils",
+        "org.apache.commons.lang.enums.Enum",
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": true,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.EnumTestSuite": {
+      "test_class": "org.apache.commons.lang.oldenum.EnumTestSuite",
+      "simple": "EnumTestSuite",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.EnumUtilsTest": {
+      "test_class": "org.apache.commons.lang.oldenum.EnumUtilsTest",
+      "simple": "EnumUtilsTest",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.enums.EnumUtils",
+        "org.apache.commons.lang.oldenum.EnumUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [
+        "EnumUtils"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Extended1Enum": {
+      "test_class": "org.apache.commons.lang.oldenum.Extended1Enum",
+      "simple": "Extended1Enum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Extended2Enum": {
+      "test_class": "org.apache.commons.lang.oldenum.Extended2Enum",
+      "simple": "Extended2Enum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.oldenum.Extended3Enum": {
+      "test_class": "org.apache.commons.lang.oldenum.Extended3Enum",
+      "simple": "Extended3Enum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.Nest": {
+      "test_class": "org.apache.commons.lang.oldenum.Nest",
+      "simple": "Nest",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.NestBroken": {
+      "test_class": "org.apache.commons.lang.oldenum.NestBroken",
+      "simple": "NestBroken",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.NestLinked": {
+      "test_class": "org.apache.commons.lang.oldenum.NestLinked",
+      "simple": "NestLinked",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.NestReferenced": {
+      "test_class": "org.apache.commons.lang.oldenum.NestReferenced",
+      "simple": "NestReferenced",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.OperationEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.OperationEnum",
+      "simple": "OperationEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.Enum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "Enum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.ValuedColorEnum": {
+      "test_class": "org.apache.commons.lang.oldenum.ValuedColorEnum",
+      "simple": "ValuedColorEnum",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.oldenum.ValuedEnum"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [
+        "ValuedEnum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.oldenum.ValuedEnumTest": {
+      "test_class": "org.apache.commons.lang.oldenum.ValuedEnumTest",
+      "simple": "ValuedEnumTest",
+      "package": "org.apache.commons.lang.oldenum",
+      "candidates": [
+        "org.apache.commons.lang.SerializationUtils",
+        "org.apache.commons.lang.enums.ValuedEnum",
+        "org.apache.commons.lang.oldenum.ValuedEnum"
+      ],
+      "candidate_count": 3,
+      "ambiguous_refs": [
+        "ValuedEnum"
+      ],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.text.CompositeFormatTest": {
+      "test_class": "org.apache.commons.lang.text.CompositeFormatTest",
+      "simple": "CompositeFormatTest",
+      "package": "org.apache.commons.lang.text",
+      "candidates": [
+        "org.apache.commons.lang.text.CompositeFormat"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.text.StrBuilderAppendInsertTest": {
+      "test_class": "org.apache.commons.lang.text.StrBuilderAppendInsertTest",
+      "simple": "StrBuilderAppendInsertTest",
+      "package": "org.apache.commons.lang.text",
+      "candidates": [
+        "org.apache.commons.lang.SystemUtils",
+        "org.apache.commons.lang.text.StrBuilder"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.text.StrBuilderTest": {
+      "test_class": "org.apache.commons.lang.text.StrBuilderTest",
+      "simple": "StrBuilderTest",
+      "package": "org.apache.commons.lang.text",
+      "candidates": [
+        "org.apache.commons.lang.ArrayUtils",
+        "org.apache.commons.lang.text.StrBuilder",
+        "org.apache.commons.lang.text.StrMatcher",
+        "org.apache.commons.lang.text.StrTokenizer"
+      ],
+      "candidate_count": 4,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.text.StrLookupTest": {
+      "test_class": "org.apache.commons.lang.text.StrLookupTest",
+      "simple": "StrLookupTest",
+      "package": "org.apache.commons.lang.text",
+      "candidates": [
+        "org.apache.commons.lang.text.StrLookup"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.text.StrMatcherTest": {
+      "test_class": "org.apache.commons.lang.text.StrMatcherTest",
+      "simple": "StrMatcherTest",
+      "package": "org.apache.commons.lang.text",
+      "candidates": [
+        "org.apache.commons.lang.text.StrMatcher"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.text.StrSubstitutorTest": {
+      "test_class": "org.apache.commons.lang.text.StrSubstitutorTest",
+      "simple": "StrSubstitutorTest",
+      "package": "org.apache.commons.lang.text",
+      "candidates": [
+        "org.apache.commons.lang.mutable.MutableObject",
+        "org.apache.commons.lang.text.StrBuilder",
+        "org.apache.commons.lang.text.StrMatcher",
+        "org.apache.commons.lang.text.StrSubstitutor"
+      ],
+      "candidate_count": 4,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.text.StrTokenizerTest": {
+      "test_class": "org.apache.commons.lang.text.StrTokenizerTest",
+      "simple": "StrTokenizerTest",
+      "package": "org.apache.commons.lang.text",
+      "candidates": [
+        "org.apache.commons.lang.ArrayUtils",
+        "org.apache.commons.lang.ObjectUtils",
+        "org.apache.commons.lang.text.StrMatcher",
+        "org.apache.commons.lang.text.StrTokenizer"
+      ],
+      "candidate_count": 4,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.text.TextTestSuite": {
+      "test_class": "org.apache.commons.lang.text.TextTestSuite",
+      "simple": "TextTestSuite",
+      "package": "org.apache.commons.lang.text",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    },
+    "org.apache.commons.lang.time.DateFormatUtilsTest": {
+      "test_class": "org.apache.commons.lang.time.DateFormatUtilsTest",
+      "simple": "DateFormatUtilsTest",
+      "package": "org.apache.commons.lang.time",
+      "candidates": [
+        "org.apache.commons.lang.time.DateFormatUtils"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.time.DateUtilsTest": {
+      "test_class": "org.apache.commons.lang.time.DateUtilsTest",
+      "simple": "DateUtilsTest",
+      "package": "org.apache.commons.lang.time",
+      "candidates": [
+        "org.apache.commons.lang.SystemUtils",
+        "org.apache.commons.lang.time.DateUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.time.DurationFormatUtilsTest": {
+      "test_class": "org.apache.commons.lang.time.DurationFormatUtilsTest",
+      "simple": "DurationFormatUtilsTest",
+      "package": "org.apache.commons.lang.time",
+      "candidates": [
+        "org.apache.commons.lang.time.DateFormatUtils",
+        "org.apache.commons.lang.time.DurationFormatUtils"
+      ],
+      "candidate_count": 2,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.time.FastDateFormatTest": {
+      "test_class": "org.apache.commons.lang.time.FastDateFormatTest",
+      "simple": "FastDateFormatTest",
+      "package": "org.apache.commons.lang.time",
+      "candidates": [
+        "org.apache.commons.lang.time.FastDateFormat"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.time.StopWatchTest": {
+      "test_class": "org.apache.commons.lang.time.StopWatchTest",
+      "simple": "StopWatchTest",
+      "package": "org.apache.commons.lang.time",
+      "candidates": [
+        "org.apache.commons.lang.time.StopWatch"
+      ],
+      "candidate_count": 1,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": true,
+      "unmapped": false
+    },
+    "org.apache.commons.lang.time.TimeTestSuite": {
+      "test_class": "org.apache.commons.lang.time.TimeTestSuite",
+      "simple": "TimeTestSuite",
+      "package": "org.apache.commons.lang.time",
+      "candidates": [],
+      "candidate_count": 0,
+      "ambiguous_refs": [],
+      "uses_reflection": false,
+      "mapped": false,
+      "unmapped": true
+    }
+  }
+}

@@ -98,6 +98,29 @@ Harness in `benchmarks/phase2/`; record and limits in
 **Gate:** met for the environment. The next gate is the selector harness, the static reference map,
 the leak checks and the frozen development-set costs, before any evaluation bug is touched.
 
+## Phase 2.4 — Credential audit and development-only selector harness (complete, 2026-12-12)
+
+Priority 0 credential audit: found one plaintext password file
+(`/root/chaosres-credentials.txt`); rotated the `chaosres` password and securely
+shredded the file; no exposure in Git, experiment logs or outside the local
+machine. Record in [research/PHASE_2_4_SECURITY_AUDIT.md](research/PHASE_2_4_SECURITY_AUDIT.md).
+
+Static test-to-source reference map on the three development bugs (Lang-63,
+Lang-28, Time-5): coverage 0.929 / 0.885 / 0.923; 10 / 12 / 12 unmapped
+(suites and fixtures); Time-5 trigger test maps to 14 candidates. Record in
+[research/PHASE_2_4_REFERENCE_MAP_REPORT.md](research/PHASE_2_4_REFERENCE_MAP_REPORT.md).
+
+Development-only selector harness with the five baselines (random, declared order,
+greedy-fail, cost-blind EIG, cost-aware EIG): dev calibration shows the
+information baselines beat random on Lang-63 and Lang-28, `eig_cost_blind`
+fails on Lang-28 where `eig_cost_aware` succeeds, and Time-5 saturates (too easy
+under the coarse likelihood model). Record in
+[research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md](research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md).
+
+Code: `src/chaosmind/realworld/`; tests: 161 pass.
+
+**Gate:** met for the instrument. Evaluation remains on hold.
+
 ## Phase 2 — Experiment substrate
 
 Partly delivered ahead of schedule by the Phase 1b prototype: the run records are append-only

@@ -1,0 +1,76 @@
+# Reference map report
+
+- Source classes: 77
+- Test classes: 140
+- Mapped tests: 130
+- Unmapped tests: 10
+- Tests with ambiguous refs: 54
+- Coverage: 0.929
+
+## Unmapped tests
+- org.apache.commons.lang.AllLangTestSuite
+- org.apache.commons.lang.LangTestSuite
+- org.apache.commons.lang.builder.BuilderTestSuite
+- org.apache.commons.lang.enums.Extended2Enum
+- org.apache.commons.lang.exception.ExceptionTestSuite
+- org.apache.commons.lang.math.MathTestSuite
+- org.apache.commons.lang.mutable.MutableTestSuite
+- org.apache.commons.lang.oldenum.Extended2Enum
+- org.apache.commons.lang.text.TextTestSuite
+- org.apache.commons.lang.time.TimeTestSuite
+
+## Ambiguous tests
+- org.apache.commons.lang.NumberRangeTest: ['NumberRange']
+- org.apache.commons.lang.NumberUtilsTest: ['NumberUtils']
+- org.apache.commons.lang.enums.Broken1Enum: ['Enum']
+- org.apache.commons.lang.enums.Broken1OperationEnum: ['Enum']
+- org.apache.commons.lang.enums.Broken2Enum: ['Enum']
+- org.apache.commons.lang.enums.Broken2OperationEnum: ['Enum']
+- org.apache.commons.lang.enums.Broken3Enum: ['Enum']
+- org.apache.commons.lang.enums.Broken3OperationEnum: ['Enum']
+- org.apache.commons.lang.enums.Broken4OperationEnum: ['Enum', 'ValuedEnum']
+- org.apache.commons.lang.enums.Broken5OperationEnum: ['Enum']
+- org.apache.commons.lang.enums.ColorEnum: ['Enum']
+- org.apache.commons.lang.enums.DummyEnum: ['Enum']
+- org.apache.commons.lang.enums.EnumEqualsTest: ['Enum']
+- org.apache.commons.lang.enums.EnumTest: ['Enum']
+- org.apache.commons.lang.enums.EnumTestSuite: ['Enum']
+- org.apache.commons.lang.enums.EnumUtilsTest: ['EnumUtils']
+- org.apache.commons.lang.enums.Extended1Enum: ['Enum']
+- org.apache.commons.lang.enums.Extended3Enum: ['Enum']
+- org.apache.commons.lang.enums.Nest: ['Enum']
+- org.apache.commons.lang.enums.NestBroken: ['Enum']
+- org.apache.commons.lang.enums.NestLinked: ['Enum']
+- org.apache.commons.lang.enums.NestReferenced: ['Enum']
+- org.apache.commons.lang.enums.OperationEnum: ['Enum']
+- org.apache.commons.lang.enums.ValuedColorEnum: ['ValuedEnum']
+- org.apache.commons.lang.enums.ValuedEnumTest: ['ValuedEnum']
+- org.apache.commons.lang.enums.ValuedLanguageEnum: ['ValuedEnum']
+- org.apache.commons.lang.math.DoubleRangeTest: ['NumberRange']
+- org.apache.commons.lang.math.FloatRangeTest: ['NumberRange']
+- org.apache.commons.lang.math.IntRangeTest: ['NumberRange']
+- org.apache.commons.lang.math.LongRangeTest: ['NumberRange']
+- org.apache.commons.lang.math.NumberRangeTest: ['NumberRange']
+- org.apache.commons.lang.math.NumberUtilsTest: ['NumberUtils']
+- org.apache.commons.lang.oldenum.Broken1Enum: ['Enum']
+- org.apache.commons.lang.oldenum.Broken1OperationEnum: ['Enum']
+- org.apache.commons.lang.oldenum.Broken2Enum: ['Enum']
+- org.apache.commons.lang.oldenum.Broken2OperationEnum: ['Enum']
+- org.apache.commons.lang.oldenum.Broken3Enum: ['Enum']
+- org.apache.commons.lang.oldenum.Broken3OperationEnum: ['Enum']
+- org.apache.commons.lang.oldenum.Broken4OperationEnum: ['Enum', 'ValuedEnum']
+- org.apache.commons.lang.oldenum.Broken5OperationEnum: ['Enum']
+- org.apache.commons.lang.oldenum.ColorEnum: ['Enum']
+- org.apache.commons.lang.oldenum.DummyEnum: ['Enum']
+- org.apache.commons.lang.oldenum.EnumTest: ['Enum']
+- org.apache.commons.lang.oldenum.EnumTestSuite: ['Enum']
+- org.apache.commons.lang.oldenum.EnumUtilsTest: ['EnumUtils']
+- org.apache.commons.lang.oldenum.Extended1Enum: ['Enum']
+- org.apache.commons.lang.oldenum.Extended3Enum: ['Enum']
+- org.apache.commons.lang.oldenum.Nest: ['Enum']
+- org.apache.commons.lang.oldenum.NestBroken: ['Enum']
+- org.apache.commons.lang.oldenum.NestLinked: ['Enum']
+- org.apache.commons.lang.oldenum.NestReferenced: ['Enum']
+- org.apache.commons.lang.oldenum.OperationEnum: ['Enum']
+- org.apache.commons.lang.oldenum.ValuedColorEnum: ['ValuedEnum']
+- org.apache.commons.lang.oldenum.ValuedEnumTest: ['ValuedEnum']

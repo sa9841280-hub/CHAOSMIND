@@ -43,6 +43,9 @@ proposed protocol in [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_
 isolation assessment in [research/PHASE_2_2_ISOLATION_ASSESSMENT.md](research/PHASE_2_2_ISOLATION_ASSESSMENT.md),
 and the verified environment in
 [research/PHASE_2_3_ENVIRONMENT_SETUP.md](research/PHASE_2_3_ENVIRONMENT_SETUP.md).
+Phase 2.4 added a credential audit ([research/PHASE_2_4_SECURITY_AUDIT.md](research/PHASE_2_4_SECURITY_AUDIT.md)),
+a static test-to-source reference map ([research/PHASE_2_4_REFERENCE_MAP_REPORT.md](research/PHASE_2_4_REFERENCE_MAP_REPORT.md))
+and a development-only selector harness ([research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md](research/PHASE_2_4_SELECTOR_HARNESS_REPORT.md)).
 
 ## Quick start
 
@@ -111,7 +114,7 @@ dependencies are introduced.
 | `benchmarks/` | Benchmark definitions, datasets and harnesses |
 | `docs/` | User and contributor documentation |
 | `src/chaosmind/` | Core Python package: benchmark, policies, inference, evaluation, reporting |
-| `tests/` | 159 automated tests (`unittest`, standard library only) |
+| `tests/` | 161 automated tests (`unittest`, standard library only) |
 | `examples/` | Reserved for runnable examples |
 | `plugins/` | Domain and model plugins |
 | `scripts/` | Local development and maintenance scripts |
