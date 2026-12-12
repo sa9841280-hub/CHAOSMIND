@@ -36,6 +36,7 @@ CSV_COLUMNS: tuple[str, ...] = (
     "final_diagnosis",
     "experiments",
     "outcomes",
+    "declared_order",
     "error",
 )
 
@@ -65,6 +66,8 @@ class RunRecord:
     experiments: str
     outcomes: str
     error: str | None = None
+    declared_order: str = ""
+    """The order a non-adaptive policy planned. Empty for adaptive policies."""
 
     def to_row(self) -> dict[str, Any]:
         return asdict(self)
@@ -94,6 +97,7 @@ def record_from_episode(run_id: str, task: Task, episode: Episode) -> RunRecord:
         final_diagnosis=episode.final_diagnosis,
         experiments=">".join(episode.experiment_ids),
         outcomes=">".join(episode.outcomes),
+        declared_order=">".join(episode.policy_order or ()),
     )
 
 

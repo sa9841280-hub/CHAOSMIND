@@ -39,7 +39,7 @@ A working, tested benchmark rather than a platform:
 - Episode runner with an enforced budget, full traces and recorded selection overhead.
 - Metrics with bootstrap confidence intervals, paired by task.
 - CLI, four documentation pages, a pre-registered specification and a results document.
-- 141 automated tests, standard library only, no network, no GPU.
+- 159 automated tests, standard library only, no network, no GPU.
 
 **Result:** H1′ is **partially supported**. The cost-aware selector beats random
 (+0.235 BCCT, 95% CI [+0.054, +0.482]) and greedy-fix at the medium budget on the held-out split,
@@ -47,6 +47,15 @@ and shows no advantage at the lowest budget as declared. It does **not** beat a 
 order. See [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md).
 
 **Gate:** met for a first controlled test. Not met for any claim about real software.
+
+## Phase 1c — Order-bias follow-up (exploratory, complete, 2026-12-12)
+
+A `scripted_shuffled` baseline (reproducible random permutation of the declared order) shows
+that the Phase 1 `scripted` baseline was helped by the generator: at the medium budget on the
+held-out split the declared order beat a random permutation of itself by +0.213 BCCT
+(95% CI [+0.049, +0.438]). Against the shuffled baseline the cost-aware selector still wins
+(+0.230, [+0.050, +0.484]). See [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md).
+This does not revise the Phase 1 confirmatory result.
 
 ## Phase 2 — Experiment substrate
 

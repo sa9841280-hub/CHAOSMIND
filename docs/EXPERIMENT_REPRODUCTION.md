@@ -89,7 +89,7 @@ because no policy depends on timing. Timing comparisons across machines are not 
 python -m unittest discover -s tests -t .
 ```
 
-141 tests, no network, no fixtures on disk. A failure here means the recorded results should not
+159 tests, no network, no fixtures on disk. A failure here means the recorded results should not
 be trusted until it is understood.
 
 ## 7. Rules for new results

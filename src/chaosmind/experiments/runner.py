@@ -75,6 +75,8 @@ class Episode:
     posterior_on_truth: float
     n_to_true_delta: int | None
     cost_to_true_delta: float | None
+    policy_order: tuple[str, ...] | None = None
+    """The order a non-adaptive policy planned to use, when it declares one."""
 
     @property
     def n_experiments(self) -> int:
@@ -144,6 +146,12 @@ def run_episode(
     # reproducible for a given policy.
     rng = random.Random(seed)
 
+    # A policy that plans its whole order up front declares it so that the
+    # episode trace records what was actually planned, not only what was run.
+    policy_order: tuple[str, ...] | None = None
+    if getattr(policy, "records_order", False):
+        policy_order = tuple(policy.planned_order(view, seed))
+
     posterior = tuple(view.prior)
     remaining = [experiment.id for experiment in view.experiments]
     history: list[Observation] = []
@@ -176,6 +184,7 @@ def run_episode(
                 remaining=tuple(remaining),
                 remaining_budget=budget - spent,
                 rng=rng,
+                seed=seed,
             )
             started = time.perf_counter()
             selected = policy.select(context)
@@ -275,4 +284,5 @@ def run_episode(
         posterior_on_truth=posterior[truth_index],
         n_to_true_delta=n_to_true_delta,
         cost_to_true_delta=cost_to_true_delta,
+        policy_order=policy_order,
     )

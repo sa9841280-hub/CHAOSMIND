@@ -53,7 +53,7 @@ Option A is enough. Option B also gives you the short `chaosmind` command.
 python -m unittest discover -s tests -t .
 ```
 
-You should see `Ran 141 tests` and `OK`. All 141 tests are standard-library `unittest` tests.
+You should see `Ran 159 tests` and `OK`. All 159 tests are standard-library `unittest` tests.
 
 ## Step 4 — look at the tasks
 

@@ -44,6 +44,14 @@ class SelectionContext:
     remaining: tuple[str, ...]
     remaining_budget: float
     rng: random.Random
+    seed: int = 0
+    """The episode seed. A policy may derive its own private stream from it.
+
+    A policy that needs randomness should derive a separate ``random.Random``
+    from this value instead of drawing from ``rng``: ``rng`` also feeds the
+    simulated environment, so consuming it would change the observed outcomes
+    and make two policies incomparable on the same seed.
+    """
 
     def affordable(self) -> tuple[str, ...]:
         """Remaining experiments whose cost fits in the remaining budget."""

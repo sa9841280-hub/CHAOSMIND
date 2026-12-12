@@ -1,10 +1,11 @@
-"""The three non-information baselines: random, scripted order and greedy-fix."""
+"""The non-information baselines: random, scripted order, shuffled order, greedy-fix."""
 
 from __future__ import annotations
 
 import random
 
 from chaosmind.policies.base import Policy, PolicyError, SelectionContext
+from chaosmind.reproducibility.seeding import derive_seed
 
 
 class RandomPolicy(Policy):
@@ -47,6 +48,47 @@ class ScriptedPolicy(Policy):
             if experiment.id in options:
                 return experiment.id
         raise PolicyError("scripted: no affordable experiment in the declared order")
+
+
+class ScriptedShuffledPolicy(Policy):
+    """Follow a permuted declared order, fixed for the whole episode.
+
+    This is the fairer scripted baseline requested for the Phase 1.1 follow-up.
+    The original ``scripted`` policy walks the generator's experiment order,
+    which may correlate with how the generator makes early experiments more
+    discriminating. This policy keeps the same non-adaptive behaviour but draws
+    a random permutation first, so any advantage of a particular position is
+    spread out over the run.
+
+    The permutation is a pure function of the episode seed and the task id, so
+    the policy stays stateless: it recomputes the same order on every call, and
+    no state leaks between tasks. It never looks at the hidden explanation.
+    """
+
+    name = "scripted_shuffled"
+    description = "A reproducible random permutation of the declared order, followed non-adaptively."
+    uses_cost = False
+    uses_information = False
+    records_order = True
+    """Tells the runner to write the generated order into the episode trace."""
+
+    SALT = "scripted-shuffled-order"
+
+    def planned_order(self, view, seed: int) -> tuple[str, ...]:
+        """The permutation used for this episode. Deterministic in (seed, task)."""
+        order = [experiment.id for experiment in view.experiments]
+        rng = random.Random(derive_seed(seed, self.SALT, view.task_id))
+        rng.shuffle(order)
+        return tuple(order)
+
+    def select(self, context: SelectionContext) -> str:
+        options = set(context.affordable())
+        if not options:
+            raise PolicyError("scripted_shuffled: no affordable experiment")
+        for experiment_id in self.planned_order(context.view, context.seed):
+            if experiment_id in options:
+                return experiment_id
+        raise PolicyError("scripted_shuffled: no affordable experiment in the shuffled order")
 
 
 class GreedyFixPolicy(Policy):

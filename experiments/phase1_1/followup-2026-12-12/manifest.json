@@ -1,0 +1,48 @@
+{
+  "duration_seconds": 4.159,
+  "environment": {
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "files": [
+    "runs.csv",
+    "summary.json",
+    "manifest.json",
+    "analysis.json",
+    "order_bias.md"
+  ],
+  "n_errors": 0,
+  "n_runs": 17280,
+  "rerun_command": "python -m chaosmind order-bias --splits dev,eval --budgets low,medium,high --replicates 30",
+  "run_id": "followup-2026-12-12",
+  "spec": {
+    "budget_levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "budget_scales": {
+      "high": 0.65,
+      "low": 0.15,
+      "medium": 0.35
+    },
+    "delta": 0.8,
+    "master_seed": 20260101,
+    "max_steps": 40,
+    "policies": [
+      "scripted",
+      "scripted_shuffled",
+      "eig_cost_aware",
+      "random"
+    ],
+    "replicates": 30,
+    "splits": [
+      "dev",
+      "eval"
+    ]
+  },
+  "started_utc": "2026-12-12T06:07:22Z",
+  "status": "exploratory follow-up to Phase 1; not a confirmatory result"
+}

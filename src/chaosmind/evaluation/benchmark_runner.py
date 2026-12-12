@@ -329,6 +329,7 @@ def _trace(task: Task, records: Sequence[RunRecord], episodes: dict[tuple[str, s
                 "seed": episode.seed,
                 "budget": episode.budget,
                 "stop_reason": episode.stop_reason,
+                "declared_order": list(episode.policy_order or ()),
                 "final_diagnosis": episode.final_diagnosis,
                 "correct": episode.correct,
                 "steps": [

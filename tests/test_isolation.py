@@ -31,10 +31,22 @@ class TestViewStructure(unittest.TestCase):
             self.assertFalse(hasattr(view, name), msg=name)
 
     def test_context_fields_are_exactly_the_allowed_set(self):
+        # ``seed`` is the episode seed. It is a scalar, not a reference to the
+        # truth, and it lets a non-adaptive policy derive its own order without
+        # consuming the environment's random stream.
         fields = {field.name for field in dataclasses.fields(SelectionContext)}
         self.assertEqual(
             fields,
-            {"step", "view", "posterior", "history", "remaining", "remaining_budget", "rng"},
+            {
+                "step",
+                "view",
+                "posterior",
+                "history",
+                "remaining",
+                "remaining_budget",
+                "rng",
+                "seed",
+            },
         )
 
     def test_every_task_passes_its_own_isolation_check(self):

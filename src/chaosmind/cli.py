@@ -1,11 +1,12 @@
 """Command-line interface.
 
-Four commands, each with a small number of options:
+Five commands, each with a small number of options:
 
     python -m chaosmind list-tasks
     python -m chaosmind run-task --task dev-easy-00 --budget-level medium
     python -m chaosmind run --splits dev,eval --replicates 20
     python -m chaosmind report --results experiments/phase1/run-XXXX
+    python -m chaosmind order-bias --splits dev,eval --replicates 30
 
 Nothing here needs a network connection, a GPU, an API key or a language model.
 """
@@ -30,6 +31,7 @@ from chaosmind.evaluation.benchmark_runner import (
     run_benchmark,
 )
 from chaosmind.evaluation.metrics import record_from_episode
+from chaosmind.evaluation.order_bias import run_order_bias_study
 from chaosmind.experiments.runner import run_episode
 from chaosmind.policies import PREREGISTERED_POLICIES, build_policy
 from chaosmind.reporting.report import write_report
@@ -159,6 +161,39 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_order_bias(args: argparse.Namespace) -> int:
+    outdir = Path(args.out)
+    if args.run_id:
+        outdir = outdir / args.run_id
+    print(
+        "Running Phase 1.1 order-bias study (exploratory): "
+        f"{args.replicates} replicates, splits {args.splits}"
+    )
+    result, analysis = run_order_bias_study(
+        outdir=outdir,
+        run_id=args.run_id,
+        splits=_split_list(args.splits),
+        budget_levels=_split_list(args.budgets),
+        replicates=args.replicates,
+        delta=args.delta,
+        progress=print,
+    )
+    print(f"\nWrote results to {outdir}")
+    print(
+        f"{len(result.records)} runs, "
+        f"{sum(1 for record in result.records if record.error)} errors, "
+        f"{result.duration_seconds:.1f} s wall clock"
+    )
+    for comparison in analysis["primary"]["scripted_vs_shuffled"]:
+        print(
+            f"  {comparison['split']}/{comparison['budget_level']}: scripted vs shuffled "
+            f"BCCT diff {comparison['mean_diff']:+.3f} "
+            f"[{comparison['ci_lower']:+.3f}, {comparison['ci_upper']:+.3f}]"
+        )
+    print(f"Report: {outdir.as_posix()}/order_bias.md")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="chaosmind",
@@ -196,6 +231,18 @@ def build_parser() -> argparse.ArgumentParser:
     report_parser.add_argument("--results", required=True)
     report_parser.add_argument("--out", default=None)
     report_parser.set_defaults(func=cmd_report)
+
+    bias_parser = subparsers.add_parser(
+        "order-bias",
+        help="Exploratory follow-up: declared versus shuffled scripted order.",
+    )
+    bias_parser.add_argument("--splits", default="dev,eval")
+    bias_parser.add_argument("--budgets", default="low,medium,high")
+    bias_parser.add_argument("--replicates", type=int, default=30)
+    bias_parser.add_argument("--delta", type=float, default=DEFAULT_DELTA)
+    bias_parser.add_argument("--out", default="experiments/phase1_1")
+    bias_parser.add_argument("--run-id", default=None)
+    bias_parser.set_defaults(func=cmd_order_bias)
 
     return parser
 

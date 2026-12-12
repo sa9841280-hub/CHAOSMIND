@@ -13,8 +13,16 @@ narrow question on synthetic tasks:
 > different budgets?
 
 What exists: a deterministic task generator (48 tasks), six pre-registered selection policies plus
-one exploratory policy, an episode runner with an enforced budget, metrics with bootstrap
-confidence intervals, a command-line interface, and 141 automated tests.
+one exploratory policy, a follow-up `scripted_shuffled` baseline, an episode runner with an
+enforced budget, metrics with bootstrap confidence intervals, a command-line interface, and 159
+automated tests.
+
+The follow-up baseline is a non-adaptive random permutation of the declared experiment order. It
+is used only by the Phase 1.1 investigation and is never part of the pre-registered comparison.
+That investigation found that the declared order itself was unusually good, because the generator
+makes early experiments more informative. On the held-out split at the medium budget the declared
+order beat a random permutation of itself by +0.213 BCCT (95% CI [+0.049, +0.438]). Against the
+shuffled baseline the cost-aware selector still wins (+0.230, [0.050, +0.484]).
 
 What does **not** exist: a general discovery engine, a language model, any execution of real code,
 and any evidence about real software debugging. The environment is synthetic and the results are
@@ -22,15 +30,18 @@ about the synthetic environment only.
 
 Results: [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md).
 Design, fixed before the held-out run: [research/PHASE_1_BENCHMARK_SPEC.md](research/PHASE_1_BENCHMARK_SPEC.md).
+Order-bias follow-up (exploratory): [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md),
+design in [research/PHASE_1_1_ORDER_BIAS_SPEC.md](research/PHASE_1_1_ORDER_BIAS_SPEC.md).
 
 ## Quick start
 
 ```bash
 export PYTHONPATH=src                       # Windows cmd: set PYTHONPATH=src
-python -m unittest discover -s tests -t .   # 141 tests
+python -m unittest discover -s tests -t .   # 159 tests
 python -m chaosmind list-tasks
 python -m chaosmind run-task --task dev-balanced-00
 python -m chaosmind run --splits dev --replicates 5
+python -m chaosmind order-bias --splits dev --replicates 1   # exploratory follow-up
 ```
 
 No GPU, no network, no API key, no paid service, Python 3.10 or newer. See
@@ -89,7 +100,7 @@ dependencies are introduced.
 | `benchmarks/` | Benchmark definitions, datasets and harnesses |
 | `docs/` | User and contributor documentation |
 | `src/chaosmind/` | Core Python package: benchmark, policies, inference, evaluation, reporting |
-| `tests/` | 141 automated tests (`unittest`, standard library only) |
+| `tests/` | 159 automated tests (`unittest`, standard library only) |
 | `examples/` | Reserved for runnable examples |
 | `plugins/` | Domain and model plugins |
 | `scripts/` | Local development and maintenance scripts |
@@ -108,6 +119,8 @@ dependencies are introduced.
 
 - [research/PHASE_1_BENCHMARK_SPEC.md](research/PHASE_1_BENCHMARK_SPEC.md) — pre-registered design
 - [research/PHASE_1_RESULTS.md](research/PHASE_1_RESULTS.md) — measured results and verdict
+- [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md) — order-bias follow-up (exploratory)
+- [research/PHASE_1_1_ORDER_BIAS_SPEC.md](research/PHASE_1_1_ORDER_BIAS_SPEC.md) — follow-up design, fixed before the run
 - [research/RESEARCH_FINDINGS.md](research/RESEARCH_FINDINGS.md) — Phase 0 synthesis of prior art
 - [research/prior_art/REFERENCES.md](research/prior_art/REFERENCES.md) — 95 verified references
 - [research/prior_art/RESEARCH_GAPS.md](research/prior_art/RESEARCH_GAPS.md) — eight scored gaps
