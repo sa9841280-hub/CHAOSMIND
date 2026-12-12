@@ -1,323 +1,370 @@
-# Phase 2 — Proposed experiment protocol (not run)
+# Phase 2 — Proposed experiment protocol (revised after audit, not run)
 
-Status: **proposal, 2026-12-12. Nothing in this document has been executed.** It is written so that
-another researcher can run it without asking us anything, and so that the result cannot be moved
-after the fact. The survey that motivates it is
+Status: **proposal, revised 2026-12-12 after the Phase 2.1 audit. Nothing in this document has been
+executed.** The audit that produced the changes is
+[PHASE_2_1_PROTOCOL_AUDIT.md](PHASE_2_1_PROTOCOL_AUDIT.md). The pilot record is
+[PHASE_2_1_PILOT_RESULTS.md](PHASE_2_1_PILOT_RESULTS.md). The survey is
 [PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md).
 
 This protocol is exploratory. It does not revise Phase 1 or Phase 1.1, and its results must be kept
 in a separate directory and reported separately.
 
+## 0. Changes since the first draft
+
+| Change | Why |
+| --- | --- |
+| Experiment unit: one test class through a pinned auxiliary Ant target, with a method-level fallback | `d4j test` cannot run a class, and the framework's JUnit task does not fork a JVM per class |
+| "Fresh JVM" replaced by "one process per experiment" | JUnit runs inside the Ant JVM (`fork="no"`) |
+| Budget split into Track A (equal count) and Track B (equal time) | The first draft divided by cost while counting experiments |
+| Evaluation selection stratified by project, quota 16 Math + 8 Chart | One combined list could starve Chart |
+| Likelihood model kept, with six development-only checks and a stated ceiling | Class-name matching has known failure modes |
+| Invalid experiments defined and recorded | An empty failure file is not a pass; the exit code is 0 on test failure |
+
 ---
 
 ## 1. Research question
 
-> On real Java defects, under a fixed budget of test executions, does cost-aware
-> information-guided selection of test classes identify the faulty class more often than random,
-> declared-order, or greedy selection?
+> On real Java defects, under a fixed budget, does cost-aware information-guided selection of test
+> classes identify the faulty class more often than random, declared-order, or greedy selection?
 
-One sentence of context: this is the Phase 1 question moved from a synthetic task generator to real
-bug-fix commits. Nothing else is added.
+This is the Phase 1 question moved from a synthetic task generator to real bug-fix commits.
 
 ## 2. Hypotheses
 
-- **H2a (primary).** At the medium budget, `eig_cost_aware` has a higher top-1 fault-localisation
-  accuracy than `random`, on bugs it was not designed on.
-- **H2b (secondary).** The same comparison holds against a declared (fixed) test order, and against
-  a greedy baseline that always picks the test most likely to fail under the current best
-  hypothesis.
-- **H2c (secondary).** At the lowest budget the advantage is absent or smaller. This is the same
-  direction Phase 1 declared, and it is declared again so that a large low-budget result is not
-  over-read.
+- **H2a (primary).** At the medium budget, `eig_cost_aware` has higher top-1 fault-localisation
+  accuracy than `random` on bugs it was not designed on (Track A).
+- **H2b (secondary).** The same holds against a declared (alphabetic) class order, and against a
+  greedy baseline that always picks the class most likely to fail under the current MAP hypothesis.
+- **H2c (secondary).** At the lowest budget the advantage is absent or smaller. This direction is
+  declared again so that a large low-budget result is not over-read.
+- **H2d (conditional, Track B only).** Under equal wall-clock budgets, `eig_cost_aware` finds the
+  faulty class more often than `random`. This is tested **only** if the pilot shows fixed overhead
+  below half of the median experiment cost. Otherwise it is reported as untested.
 
-There is no hypothesis about fixing code. No action model exists for real projects, so
-`greedy_fix` is not carried over.
+There is no hypothesis about fixing code. No action model exists for real projects, so `greedy_fix`
+is not carried over.
 
 ## 3. Benchmark
 
-**Defects4J, tag `v3.0.1`, commit pinned in the manifest.** 854 active bugs over 17 projects at that
-tag; 10 deprecated bugs are excluded by the benchmark itself and are not used.
+**Defects4J, tag `v3.0.1`, commit `6d54320e0db5a357f9ab38a8e4d2e5aead7e1c09`.** 854 active bugs over
+17 projects; 10 deprecated bugs are excluded by the benchmark and are not used.
 
-### 3.1 Projects
+### 3.1 Projects and quotas
 
-| Split | Projects | Why |
-| --- | --- | --- |
-| Development | `Lang` (61 active bugs), `Time` (26 active bugs) | Small, fast suites; used to build and debug the harness only |
-| Evaluation | `Math` (106 active bugs), `Chart` (count fixed at setup from `active-bugs.csv`) | Not used for any design choice |
+| Split | Project | Active bugs | Quota |
+| --- | --- | ---: | ---: |
+| Development | `Lang` | 61 | 10 |
+| Development | `Time` | 26 | 6 |
+| Evaluation | `Math` | 106 | 16 |
+| Evaluation | `Chart` | 26 | 8 |
 
-`Chart`'s active count is read from `active-bugs.csv` at setup and written to the manifest before
-any policy runs. It is not quoted here because the pinned README table was not read in full for
-that row.
+Counts are from each project's `active-bugs.csv` at the pinned tag. Development is used to build and
+debug the harness, to measure costs, and to calibrate the model. Evaluation is used once.
 
-### 3.2 Bug selection
+### 3.2 Selection rule (fixed before any run)
 
-1. Start from `defects4j pids` and `active-bugs.csv` for the four projects.
-2. Keep a bug only if the reproduction gate passes: `defects4j checkout -p P -v <id>b` followed by
-   `defects4j test` shows the trigger tests failing, and the same on `<id>f` shows them passing.
-   This gate uses the answer key and is applied **identically to every policy**. It is inclusion by
-   reproducibility, not selection by outcome.
-3. Order the surviving bugs by `sha256(project_id + "-" + bug_id)` and take the first 24 for
-   evaluation and the first 16 for development. The hash rule is committed before the gate is run.
-4. Write `bugs.csv` with project, bug id, buggy revision hash, fixed revision hash, trigger test
-   list, and modified classes. This file is the frozen task list.
+Per project, independently:
 
-The evaluation bugs are never inspected by hand. No bug is removed after a policy has run on it.
+1. Read `active-bugs.csv`.
+2. Rank bugs by `sha256("20261212|<project>|<bug_id>")`, ascending.
+3. Walk the ranking. Keep a bug if the reproduction gate passes: the trigger tests fail on `<id>b`
+   and pass on `<id>f` in the pinned container.
+4. Stop at the quota.
+5. Write `bugs.csv` (kept) and `exclusions.csv` (rejected, with reason) and report the final count per
+   project.
+
+Rules:
+
+- A project never borrows quota from another. A shortfall is reported and lowers that project's
+  quota only.
+- The gate uses the answer key, but it is applied identically to every policy and before any policy
+  runs. This is inclusion by reproducibility, not by outcome.
+- No evaluation bug is inspected by hand or removed after the first episode.
+- Provisional pre-gate lists are in the pilot document; they become final only after the gate.
 
 ### 3.3 Exclusions
 
-- Bugs where the trigger test does not reproduce (gate failure).
-- Bugs whose buggy checkout contains a compile error in the pinned container.
-- Bugs that are deprecated at `v3.0.1`.
-- No exclusion by difficulty, by suite size, or by how any policy performs.
+Bugs that fail the reproduction gate, bugs with a compile error in the pinned image, and deprecated
+bugs. Nothing else.
 
 ## 4. What an experiment is
 
-**One experiment = run one test class, once, in a fresh JVM, on the buggy revision, and observe
-pass/fail plus the failure message.** Nothing else.
+**One experiment = run one test class, once, in one container process, on the buggy revision, and
+observe which of its test methods passed and which failed.**
 
-| Not an experiment here | Why |
+### 4.1 How the class is executed
+
+The framework's CLI cannot do this (audit §2). The class is executed by a pinned auxiliary Ant
+target in this repository:
+
+```bash
+ant -f benchmarks/phase2/ant/run-entry.xml \
+    -Dd4j.home=/opt/defects4j \
+    -Dtest.entry.class=org.apache.commons.lang3.math.NumberUtilsTest \
+    -DOUTFILE=/results/failing_tests \
+    -DALLTESTS=/results/all_tests \
+    run.entry.class
+```
+
+The target imports the framework's `defects4j.build.xml`, depends on `compile.tests`, and runs
+`<junit fork="no">` with the framework's classpath, instrumented classes and formatter, but with
+`<test name="${test.entry.class}"/>` and no `methods` attribute, so every method in the class runs.
+
+**Validation gate.** On five development methods, this target must produce the same failure list as
+`d4j test -t Class::method`. If it does not, the protocol falls back to the method unit (§4.3) and the
+reason is recorded.
+
+### 4.2 What the measurement includes
+
+- Ant start, JVM start, the compile up-to-date check (`compile.tests`) and the test-file scan
+  (`update.all.tests`). This fixed overhead is charged to every experiment and reported as a share
+  of total time.
+- Execution of every method in the class.
+
+### 4.3 Fallback unit
+
+If the validation gate fails: one experiment = one test method, run by `d4j test -t Class::method`.
+This is fully supported and gives a fresh process per experiment. Its cost is dominated by fixed
+overhead, so Track B is dropped, H2d is reported as untested, and the report says that the cost arm
+of the study could not be tested on this benchmark. No silent substitution is allowed: the unit used
+is stated in the manifest and in every table.
+
+### 4.4 Outcome extraction
+
+- `all_tests` lists every executed test. `failing_tests` lists failures with a stack trace.
+- An experiment is **valid** only if at least one method of the class appears in `all_tests`.
+  Otherwise it is recorded as `invalid`, consumes its budget, and does not update the posterior.
+- The exit code is ignored: `d4j test` returns 0 when tests fail.
+
+### 4.5 Not experiments
+
+Inspecting a log, collecting coverage, editing code, adding probes, re-running a test to confirm a
+fix, and reading the issue report are **not** experiments in this protocol. They have different
+costs and different information content, and this study cannot model that difference honestly.
+
+## 5. Budgets
+
+### 5.1 Track A — equal experiment count
+
+- All policies run exactly N classes, N ∈ {4, 10}.
+- Every policy pays the same fixed overhead per experiment.
+- `eig_cost_aware` maximises EIG per predicted second, but the budget is not time. **Under Track A
+  it optimises information per second of work, not total time spent.** It gains nothing from being
+  cheap, and it can lose if cheap classes are uninformative. The report states this.
+- Runtime is reported beside accuracy, not used to stop.
+
+### 5.2 Track B — equal wall-clock
+
+- All policies receive the same budget in seconds of experiment execution.
+- Budgets are set at freeze time from development costs only: `T_low = 10 × median dev class cost`
+  and `T_high = 40 × median dev class cost`. The values are written into the manifest before the
+  evaluation run.
+- Cost priors: median wall-clock per class, per project, measured on development bugs in the same
+  container. Missing class → project median. Count of fallbacks is reported.
+- Selection is by predicted cost. The harness enforces the budget with actual elapsed time.
+- An experiment whose predicted cost exceeds the remaining budget is skipped. If none is affordable,
+  the episode stops. If an experiment overruns, it finishes and is charged at its actual time; the
+  episode then stops.
+- Evaluation runtimes never feed back into selection. Any overrun is counted and reported.
+- Track B is analysed only if pilot overhead is below 50% of the median experiment cost. Otherwise
+  H2d is untested and no cost-aware claim is made under equal time.
+
+## 6. Hypothesis space and observation model
+
+Fixed before the run; changed only on development data, and any change is committed before the
+evaluation run.
+
+- **Hypotheses**: one per top-level source class in `dir.src.classes`. Inner classes fold into the
+  outer class. Hundreds of hypotheses per project.
+- **Prior**: uniform. No static or issue-text prior.
+- **Reference map**: for each test class, the set of project classes named in its source after
+  resolving imports and same-package names. Nested references fold to the outer class. Reflection
+  contributes only an exact fully qualified string match. Ambiguous simple names are treated as
+  references to all candidates.
+- **Likelihood**: `P(fail | c, T) = 0.6` if `c` is in `refs(T)`, else `0.05`. Fixed a priori, not
+  tuned on evaluation.
+- **Update**: Bayes over pass/fail per method, then per class (the class fails if any method fails).
+- **EIG**: exact expected entropy reduction over the two outcomes.
+- **Stop**: budget spent, or MAP posterior ≥ 0.9.
+
+### 6.1 Development-only checks
+
+| Check | Output |
 | --- | --- |
-| Inspecting a log | Needs a failure first; its cost is real and not modelled |
-| Collecting coverage | One full suite run, and it leaks the answer if collected before selection |
-| Editing code or adding probes | Changes the subject; forbidden on evaluation bugs |
-| Re-running a test to confirm a fix | Verification, not diagnosis |
-| Reading the issue report | Leaks the faulty class in many Defects4J bugs |
+| Reference-map coverage | Share of test classes with an empty map, median and 90th percentile map size |
+| Import handling | Count of wildcard imports and unresolved simple names |
+| Nested classes | Count of folded `$` entries |
+| Ambiguity | Count of simple names that resolve to more than one class |
+| Reflection | Count of string-literal class references |
+| Calibration | Brier score and decile reliability table on development bugs |
+| Ceiling | Same selector with a coverage-derived map on development bugs; the gap is the price of the static approximation |
 
-This restriction is deliberate. A protocol that mixes action types with different costs and
-different information content cannot make a fair comparison, and we cannot yet model those
-differences honestly.
+No evaluation outcome enters any of these.
 
-### 4.1 Cost
-
-Two cost models are reported.
-
-- **Primary: execution count.** Every experiment costs 1. Budgets are 4 and 10 experiments. This
-  needs no measurement and cannot be gamed.
-- **Secondary: wall-clock.** The cost of a test class is the median wall-clock duration of that
-  class measured on **development bugs of the same project**, in the same container, with a fresh
-  JVM. Durations are measured once, before the evaluation run, and stored in `costs.csv`. The
-  evaluation run never measures a duration it then uses to choose; it looks the value up.
-
-If the development split has no measurement for a class, the project median is used. That case is
-counted and reported.
-
-## 5. Hypothesis space and observation model
-
-This is the part that does not exist in the synthetic benchmark, and the part most likely to be
-wrong. It is fixed before the run.
-
-- **Hypotheses**: one per top-level source class of the project, taken from `dir.src.classes`.
-  Inner classes are folded into the outer class. Hypotheses number in the hundreds per project.
-- **Prior**: uniform. No static-analysis prior, no bug-report prior. A non-uniform prior would be a
-  second invention on top of the first, and it would be untestable here.
-- **Reference map**: for each test class, the set of project classes whose simple name appears in
-  the test source, after resolving imports. This is static parsing, no execution, no coverage.
-- **Likelihood** for hypothesis `c` and test class `T`:
-
-  ```
-  P(fail | c, T) = p_hit   if c is in refs(T)
-                 = p_miss  otherwise
-  ```
-
-  with `p_hit = 0.6` and `p_miss = 0.05`, fixed a priori and **not tuned on evaluation**. A
-  sensitivity analysis over `p_hit ∈ {0.5, 0.7, 0.9}` and `p_miss ∈ {0.01, 0.05, 0.1}` is reported
-  as a robustness table. It is never used to pick the headline number.
-- **Update**: Bayes over pass/fail. Pass and fail are the only outcomes.
-- **EIG**: exact expected entropy reduction of the posterior, computed over the two outcomes.
-  Cost-aware score is `EIG / cost`; the cost-blind variant uses `EIG` alone.
-- **Stop**: when the budget is spent, or when the MAP posterior reaches 0.9, whichever comes first.
-  The stopping rule is identical for every policy.
-
-The model is a deliberate simplification. If it is badly wrong, the EIG policy will lose, and that
-is a finding. The protocol does not add machinery to hide it.
-
-## 6. Policies
+## 7. Policies
 
 | Name | Rule | Uses cost | Uses information |
 | --- | --- | --- | --- |
-| `random` | Uniform over unrun affordable test classes | no | no |
-| `declared_order` | Fixed order: alphabetical by fully qualified class name, first unrun | no | no |
-| `greedy_fail` | argmax Σ p(h)·P(fail \| h, T): the test most likely to fail now | no | no (exploitation) |
+| `random` | Uniform over unrun classes | no | no |
+| `declared_order` | Alphabetical by FQCN, first unrun | no | no |
+| `greedy_fail` | argmax Σ p(h)·P(fail \| h, T) | no | no (exploitation) |
 | `eig_cost_blind` | argmax EIG | no | yes |
-| `eig_cost_aware` | argmax EIG / cost | yes | yes |
+| `eig_cost_aware` | argmax EIG / predicted cost | yes | yes |
 
-`declared_order` is the runbook baseline: it is what "run the tests in the configured order" means.
-It is **not** assumed neutral. Phase 1.1 showed what a helpful order can do, so the analysis reports
-the rank correlation between alphabetic position and measured cost, and the accuracy of
-`declared_order`, as separate facts.
+`declared_order` is not assumed neutral. Phase 1.1 showed what a helpful order can do, so the report
+gives the rank correlation between alphabetic position and measured cost.
 
-**External reference, not a competitor in the equal-budget table:** spectrum-based fault
-localisation with the Ochiai formula over the full suite (run everything, rank classes by
-suspiciousness). It is reported at its own, much higher cost, next to the budgeted policies at the
-same cost. This answers "is the subset selector better than just running everything" without
-pretending the costs are equal.
+**External reference, not an equal-budget competitor**: Ochiai spectrum-based localisation over the
+full suite. It is reported at its own, much higher cost. It is never described as a win or loss at
+equal cost.
 
-## 7. Metrics
+## 8. Metrics
 
 Primary:
 
-- **Top-1 fault-localisation accuracy**: MAP class after the budget is in `classes.modified`
-  (the minimised patch's class set). One number per bug per episode.
+- **Top-1 fault-localisation accuracy**: MAP class after the budget is in `classes.modified`.
 
 Secondary:
 
-- Top-5 accuracy, and mean reciprocal rank of the first correct class.
-- **Experiments to first failing test** (censored at the budget).
-- Cost spent, in experiment count and in wall-clock seconds.
-- Selection overhead: wall-clock seconds inside `select`, reported separately.
-- Calibration: predicted failure probability of the chosen test against the observed outcome.
-- **Resolved**: top-1 correct *and* the trigger test appears among the executed tests. This is
-  stricter than top-1 alone and is reported beside it.
-- Per-family and per-project descriptive tables. No family-level intervals are used to claim
-  effects.
+- Top-5 accuracy and mean reciprocal rank of the first correct class.
+- Experiments to the first failing test (censored at the budget).
+- Cost spent, in experiments and in seconds; fixed-overhead share.
+- Selection overhead (seconds inside `select`).
+- Calibration of the chosen experiment's predicted failure probability.
+- **Resolved**: top-1 correct and the trigger test executed.
+- Per-project descriptive tables. No project-level interval is used to claim an effect.
 
-## 8. Design and sample size
+## 9. Design and sample size
 
 | Factor | Levels |
 | --- | --- |
-| Policy | 5 (4 budgeted + `eig_cost_blind`) |
-| Budget | 4, 10 experiments |
-| Replicate | 5 (policy randomness only; the paired unit is the bug) |
-| Evaluation bugs | 24 |
-| Development bugs | 16 |
+| Policy | 5 |
+| Budget (Track A) | 4, 10 classes |
+| Budget (Track B) | `T_low`, `T_high` from dev |
+| Replicates | 5 (policy randomness; the paired unit is the bug) |
+| Evaluation bugs | 24 (16 Math, 8 Chart) |
+| Development bugs | 16 (10 Lang, 6 Time) |
 
-Evaluation episodes: 5 policies × 2 budgets × 5 replicates × 24 bugs = **1,200**. Each episode runs
-at most 10 test classes, so at most 12,000 test-class executions, plus 24 full-suite runs for the
-Ochiai reference.
+Evaluation episodes: 5 policies × 2 budgets × 5 replicates × 24 bugs = **1,200** per track. At most
+10 classes per episode, so at most 12,000 class executions per track, plus 24 full-suite runs for
+Ochiai.
 
-Pre-declared sizing rule: the pilot (3 bugs, 1 replicate) measures the median test-class runtime in
-the container. If that median is above 5 seconds, replicates drop to 3 and the change is recorded in
-the manifest. Bugs are never dropped to fit the schedule.
+Sizing rule, fixed in advance: if the pilot's median class runtime exceeds 5 s, replicates drop to 3
+and the change is recorded in the manifest. Bugs are never dropped to fit the schedule.
 
-Replicates matter only for `random`, which is stochastic. Five is a compromise between run time and
-a stable random-policy mean; the paired analysis is over bugs, not over replicates.
+## 10. Reproducibility procedure
 
-## 9. Reproducibility procedure
-
-1. Build one image from a pinned `Dockerfile`: Debian base by digest, JDK 11, Git, SVN, Perl,
-   `cpanm`, Defects4J at the pinned tag. Maven and Gradle dependency caches are populated during the
-   build, when network is allowed once.
-2. At run time the container has **no network**: `--network none`.
-3. Pre-flight: `defects4j info -p P` and a `defects4j test` on one development bug must match the
-   expected trigger outcome. If not, stop; do not run the study.
-4. Freeze `bugs.csv`, `costs.csv`, `likelihood.json` (the constants), and `protocol.sha256`
-   (this file) before the first evaluation episode.
-5. Run: `python -m chaosmind.realworld run --manifest bugs.csv --policies random,declared_order,greedy_fail,eig_cost_blind,eig_cost_aware --budgets 4,10 --replicates 5 --out experiments/phase2/run-<date>`.
-   This command does not exist yet. It is the deliverable of a later phase, not of this one.
-6. Artifacts: `manifest.json` (image digest, tag, commit, seeds, timezone, machine, start time,
-   versions), `runs.csv` (one row per episode, with the executed order), `outcomes.csv` (bug, test
-   class, observed outcome, duration), `analysis.json`, `report.md`.
-7. Re-run the analysis from `runs.csv` only. The analysis must reproduce the report exactly from
-   the stored rows, with no access to the container.
-8. A second machine repeats step 4–7 for one budget and one policy, and must match.
+1. Build one image from a pinned `Dockerfile`: Debian base by digest, JDK 11, Ant, Git, SVN, Perl,
+   `cpanm`, Defects4J at `v3.0.1`. Dependency caches are populated during the build, when network is
+   allowed once.
+2. Run with `--network none`, `--read-only`, a `tmpfs` work directory, and CPU/memory limits.
+3. Pre-flight: `defects4j info -p P` and one development bug's trigger test must behave as recorded.
+   If not, stop.
+4. Freeze `bugs.csv`, `costs.csv`, `likelihood.json` and `protocol.sha256` before the first
+   evaluation episode.
+5. Run: `python -m chaosmind.realworld run --manifest bugs.csv --policies ... --budgets 4,10 --replicates 5 --out experiments/phase2/run-<date>`.
+   This command does not exist yet; it is the deliverable of a later phase.
+6. Artifacts: `manifest.json` (image digest, tag, commit, seeds, timezone, machine, versions),
+   `runs.csv` (one row per episode, with the executed order and validity flag), `outcomes.csv`,
+   `analysis.json`, `report.md`.
+7. Re-run the analysis from `runs.csv` only, with no access to the container.
+8. A second machine repeats steps 3–7 for one budget and one policy, and must match.
 
 Seeds: `derive_seed(master_seed, policy_name, project_id, bug_id, replicate)`, master seed
-`20261212`. Order is written to the trace, as in Phase 1.1.
+`20261212`. Order is written to the trace.
 
-## 10. Statistical analysis
+## 11. Statistical analysis
 
-- Paired by bug, using the mean over replicates per (bug, policy, budget).
-- Difference of means, percentile bootstrap over bugs, 10,000 resamples, 95% interval.
-- Two-sided. Positive difference means the first policy has higher top-1 accuracy.
-- Bonferroni correction across the two primary contrasts (H2a against `random`, H2b against
-  `declared_order`) at budget 10: report both raw and corrected intervals, and claim significance
-  only on the corrected one.
-- Fragility rule, fixed in advance, as in Phase 1.1: the result is labelled *dependent on a small
-  number of bugs* if dropping the single most influential bug shifts the mean by more than 50% of
-  the mean.
-- Multiple comparisons elsewhere are descriptive and labelled as such.
+- Paired by bug, mean over replicates per (bug, policy, budget).
+- Difference of means, percentile bootstrap over bugs, 10,000 resamples, 95%, two-sided.
+- Positive difference means the first policy has higher top-1 accuracy.
+- Bonferroni correction across the two primary contrasts (H2a vs `random`, H2b vs `declared_order`)
+  at the medium budget. Claim significance only on the corrected interval.
+- Fragility rule, fixed in advance: the result is labelled *dependent on a small number of bugs* if
+  dropping the most influential bug shifts the mean by more than 50% of the mean.
+- Everything else is descriptive and labelled as such.
 
-## 11. Controls against leakage and unfair comparison
+## 12. Leakage and fairness controls
 
 | Risk | Control |
 | --- | --- |
-| Answer key in the input | Selectors receive only: project class list, test class list, static reference map, dev cost table, observed outcomes so far. A unit test asserts that `classes.modified`, `tests.trigger`, the patch, the fixed revision and the issue text are absent from every selector input. |
-| Coverage as a shortcut | Coverage is never computed on an evaluation bug. The reference map is static parsing only. |
-| Pre-running the suite | No test class is executed on an evaluation bug outside an episode. The harness refuses to start if `outcomes.csv` already has rows for an evaluation bug at run start. |
-| Order leakage from a lucky layout | Alphabetic order is used, not the repository layout, and its cost correlation is reported. |
-| Policy state carried across bugs | A new policy instance per episode, or a stateless policy. Asserted by the isolation test. |
+| Answer key in the input | Selectors see only: class list, test list, static reference map, dev cost table, observed outcomes. A unit test asserts that `classes.modified`, `tests.trigger`, patches, the fixed revision and issue text are absent. |
+| Coverage as a shortcut | Never computed on an evaluation bug. Only the development ceiling check uses coverage. |
+| Pre-running the suite | No class is executed on an evaluation bug outside an episode. The harness refuses to start if `outcomes.csv` already has rows for an evaluation bug. |
+| Order luck | Alphabetic order, and its cost correlation is reported. |
+| Policy state across bugs | New policy instance per episode, or stateless. Asserted by a test. |
 | Different environments | One image digest, one timezone, one JVM, one machine for every policy. |
-| Tuning on evaluation | Constants in `likelihood.json` are committed and hashed before evaluation. Dev results are not in the evaluation report. |
+| Tuning on evaluation | `likelihood.json` is committed and hashed before evaluation. Dev results are not in the evaluation report. |
 | Cherry-picking | Frozen bug list by hash rule; no bug removed after the first episode. |
-| Test contamination | Fresh JVM per test class; work directory is a fresh `tmpfs`; the buggy checkout is re-created per bug, not shared across policies. |
-| Wall-clock noise | Durations measured once on dev and stored; the evaluation run only looks them up. |
+| Test contamination | Fresh process and fresh checkout per experiment; work directory on `tmpfs`. |
+| Wall-clock noise | Costs measured once on dev and looked up, never re-measured for selection. |
+| Invalid runs scored as passes | An experiment without an `all_tests` entry is `invalid` and consumes budget. |
 
-## 12. Threats to validity
+## 13. Threats to validity
 
 1. **Model misspecification.** The likelihood is a static-name heuristic. EIG may lose because the
-   model is wrong, not because information-guided selection is wrong. The sensitivity table and the
-   calibration metric are the evidence for this threat. It cannot be removed by this design.
-2. **Single-fault assumption.** Defects4J bugs are fixed by one commit, and the class set is the
-   patch's class set. Real faults are often not one class.
-3. **Class granularity.** Top-1 over classes is coarse; a correct method inside the wrong class is
-   counted wrong. Method-level truth would need the patch diff and would make the candidate space
-   very large.
-4. **Weak suites.** Some Defects4J suites are weak. The number of tests and the number of failing
-   tests per bug are reported so a null result can be read.
-5. **Four projects, one language, 2005–2015 code.** A result generalises to those projects at most.
-6. **Within-project split.** Evaluation bugs share projects with development bugs. Cost priors are
-   per project, which is intended, but bug families inside a project are correlated. A later
-   confirmatory run should use project-disjoint splits.
-7. **Small sample.** 24 evaluation bugs, with an interval that will be wide. An effect below about
-   10 percentage points will read as inconclusive.
-8. **Benchmark curation bias.** Bugs were selected for having a clean, reproducible trigger. This
-   favours defects with detectable test failures and may favour simpler faults.
-9. **Automated selection of the bug list.** The hash rule is unbiased but blind to difficulty; the
-   first 24 may be unusually easy or hard, and the interval covers that only through bug variance.
-10. **EIG cost per decision.** Computing EIG over hundreds of hypotheses is cheap here but is not
-    free. Selection overhead is reported, and it must stay far below the cost of a test run or the
-    "saved experiments" claim is misleading.
+   model is wrong. The calibration and ceiling checks are the evidence; the threat cannot be removed.
+2. **Single-fault assumption.** One commit, one class set.
+3. **Class granularity.** A correct method in the wrong class counts as wrong.
+4. **Weak suites.** Reported test and failure counts per bug.
+5. **Four projects, one language, 2005–2015 code.** No general claim beyond them.
+6. **Within-project split.** Evaluation shares projects with development, so bug families are
+   correlated. A later confirmatory run should be project-disjoint.
+7. **Small sample and unbalanced quota.** 24 bugs, 16/8 by project; intervals will be wide, and the
+   four-project claim is weaker than the numbers suggest.
+8. **Curation bias.** Bugs were selected for a clean, reproducible trigger.
+9. **Hash selection.** Unbiased but blind to difficulty.
+10. **EIG cost per decision.** Reported, and it must stay far below a test run.
+11. **The unit is a class, which is not the framework's native unit.** The auxiliary target is a
+    pinned deviation from the CLI. If the validation gate fails, the study drops to methods and the
+    cost arm is lost.
 
-## 13. Decision rules
+## 14. Decision rules
 
-Fixed before the run.
-
-- **Support H2a** if, at budget 10, `eig_cost_aware − random` in top-1 accuracy has a corrected 95%
-  interval with lower bound > 0 **and** the point estimate is at least +8 percentage points.
-- **Support H2b** under the same rule against `declared_order`; H2b is reported separately and
-  cannot rescue H2a.
-- **Reject** if the interval contains 0 with the point estimate at or below 0, or if the point
-  estimate is positive but the corrected interval is wide enough to include 0 — in that case the
-  wording is "no evidence of an advantage", not "proven no advantage".
-- **Revise** if the direction is negative and the interval excludes 0: then the static model is
-  reported as harmful, and the next step is a better likelihood model or a different action model,
-  not more data.
+- **Support H2a** if, at the medium Track A budget, `eig_cost_aware − random` in top-1 accuracy has a
+  corrected 95% interval with lower bound > 0 **and** the point estimate is at least +8 percentage
+  points.
+- **Support H2b** under the same rule against `declared_order`; reported separately, and it cannot
+  rescue H2a.
+- **Support H2d** only if Track B was run and the same rule holds under equal time.
+- **Reject** if the point estimate is ≤ 0, or the corrected interval includes 0. The wording is then
+  "no evidence of an advantage", never "proven no advantage".
+- **Revise** if the direction is negative and the interval excludes 0: the static model is harmful,
+  and the next step is a better model, not more data.
 - **Inconclusive → do not claim.** A larger run needs a new pre-registration.
-- **Never** report the Ochiai comparison as a win or loss on equal cost. It is a different budget.
+- **Never** report the Ochiai comparison as an equal-cost win or loss.
 - **Never** merge these results with Phase 1 or Phase 1.1.
 
-## 14. Resources and safety
+## 15. Resources and safety
 
-- Disk: cap the whole setup at **20 GB**. If the pinned projects plus caches exceed it, stop and
-  report; do not silently delete another project.
-- Memory: 4 GB for the container, 2 CPUs, `--pids-limit 512`, `--read-only` root with a `tmpfs`
-  work directory.
-- Network: only during image build, to fetch pinned sources and Maven artefacts. No network at run
-  time. No paid API. No LLM.
-- Isolation: no privileged mode, no Docker socket, no host home directory, no host workspace mount
-  beyond a read-only copy of the harness. Project builds and tests run only inside the container.
-- No automatic changes to any real repository. The container's checkout is disposable and is
-  re-created per bug.
-- Expected wall-clock for the evaluation run: the pilot decides. At a 2 s median class runtime the
-  run is about 7 hours of test execution; at 10 s it is about 33 hours. Reported, not promised.
-- No credentials are needed or stored. `manifest.json` records versions and seeds only.
+- Disk cap: 20 GB for the whole setup. Stop and report if exceeded.
+- Container: 4 GB RAM, 2 CPUs, `--pids-limit 512`, `--read-only` root, `tmpfs` work directory.
+- Network: only during image build. No network at run time, no paid API, no LLM.
+- Isolation: no privileged mode, no Docker socket, no host home, no host workspace mount beyond a
+  read-only harness copy.
+- No automatic changes to any real repository. The checkout is disposable and re-created per
+  experiment.
+- No credentials are needed or stored.
+- Expected wall-clock: unmeasured. The pilot sets it.
 
-## 15. What this protocol will not show
+## 16. What this protocol will not show
 
-- It will not show that CHAOSMIND can debug real software. It can show, at most, that one selector
-  beats three baselines at finding a patch-modified class in four Java libraries.
-- It will not show that a fix is correct. No repair is attempted.
-- It will not show that the Phase 1 EIG machinery transfers unchanged. The likelihood model is new.
-- It will not show anything about Python, JavaScript, C, flaky tests or CI failures.
+- That CHAOSMIND can debug real software. At most: one selector beats three baselines at finding a
+  patch-modified class in four Java libraries.
+- That a fix is correct. No repair is attempted.
+- That the Phase 1 EIG machinery transfers unchanged. The likelihood model is new.
+- Anything about Python, JavaScript, C, flaky tests or CI.
 
-## 16. Order of work, if approved
+## 17. Order of work
 
-1. Container and pre-flight, on one development bug. Gate: trigger test fails before and passes
-   after, with no network.
-2. Harness, static reference map, and the leak-check tests. Gate: a selector input dump contains no
-   answer-key fields.
-3. Development run on 16 `Lang` and `Time` bugs. Gate: calibration is not absurd, overhead is small,
-   and the reproduction gate passes for all 16.
-4. Freeze constants and bug list, commit, then run the evaluation. No further code changes to the
+1. Container pre-flight on one development bug. Gate: trigger test fails before and passes after,
+   with no network.
+2. Auxiliary Ant target and the five-method validation gate. If it fails, switch to the method unit
+   and record why.
+3. Harness, static reference map, leak-check tests. Gate: a selector input dump has no answer-key
+   field.
+4. Development run on 16 Lang and Time bugs. Gate: calibration is not absurd, overhead share is
+   measured, Track B is declared in or out.
+5. Freeze constants, quotas and costs, commit, then run evaluation. No further changes to the
    selector or the model.
-5. Analysis from `runs.csv` only, then the report, whatever it says.
+6. Analysis from `runs.csv` only, then the report, whatever it says.

@@ -65,9 +65,15 @@ bounded four-project subset with one action type (run one test class).
 
 - Survey: [research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md)
 - Proposed protocol, not run: [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md)
+- Phase 2.1 audit and pilot attempt (2026-12-12): [research/PHASE_2_1_PROTOCOL_AUDIT.md](research/PHASE_2_1_PROTOCOL_AUDIT.md),
+  [research/PHASE_2_1_PILOT_RESULTS.md](research/PHASE_2_1_PILOT_RESULTS.md). The audit found that
+  `d4j test` cannot run a test class and that the framework does not fork a JVM per class, so the
+  experiment unit was redesigned. The pilot did not run: this machine has no container runtime, no
+  WSL and no administrator session.
 
-**Gate:** met for a feasibility answer, not for any claim about real debugging. The next gate is a
-container pre-flight on one development bug, then a development run.
+**Gate:** not met. The blocker is environmental, not scientific: WSL2 plus a container runtime must
+be installed with administrator rights. After that the gate is a container pre-flight on one
+development bug, a five-method validation of the class-level harness, then a three-bug pilot.
 
 ## Phase 2 — Experiment substrate
 

@@ -128,7 +128,9 @@ dependencies are introduced.
 - [research/PHASE_1_1_RESULTS.md](research/PHASE_1_1_RESULTS.md) — order-bias follow-up (exploratory)
 - [research/PHASE_1_1_ORDER_BIAS_SPEC.md](research/PHASE_1_1_ORDER_BIAS_SPEC.md) — follow-up design, fixed before the run
 - [research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md](research/PHASE_2_REAL_WORLD_BENCHMARK_SURVEY.md) — survey of real-world failure benchmarks (no run)
-- [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md) — proposed real-world protocol, not run
+- [research/PHASE_2_EXPERIMENT_PROTOCOL.md](research/PHASE_2_EXPERIMENT_PROTOCOL.md) — proposed real-world protocol, revised after audit, not run
+- [research/PHASE_2_1_PROTOCOL_AUDIT.md](research/PHASE_2_1_PROTOCOL_AUDIT.md) — audit of the protocol against Defects4J v3.0.1
+- [research/PHASE_2_1_PILOT_RESULTS.md](research/PHASE_2_1_PILOT_RESULTS.md) — pilot attempt, environment blocker, no test run
 - [research/RESEARCH_FINDINGS.md](research/RESEARCH_FINDINGS.md) — Phase 0 synthesis of prior art
 - [research/prior_art/REFERENCES.md](research/prior_art/REFERENCES.md) — 95 verified references
 - [research/prior_art/RESEARCH_GAPS.md](research/prior_art/RESEARCH_GAPS.md) — eight scored gaps
